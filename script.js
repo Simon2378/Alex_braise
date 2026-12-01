@@ -212,39 +212,46 @@ const translations = {
   }
 
   // Soft golden bokeh + falling snow (Christmas) or gold confetti (New Year),
-  // kept inside the hero / menu banner
-  const stage = document.querySelector('.hero, .menu-banner');
-  if (!stage) return;
-  const ambient = document.createElement('div');
-  ambient.className = 'xmas-ambient';
-  ambient.setAttribute('aria-hidden', 'true');
-  let html = '';
-  for (let i = 0; i < 14; i++) {
-    html += `<span class="xmas-bokeh" style="left:${rand(0, 100).toFixed(1)}%;top:${rand(5, 90).toFixed(1)}%;` +
-      `width:${rand(8, 26).toFixed(0)}px;animation-duration:${rand(6, 12).toFixed(1)}s;animation-delay:${(-rand(0, 12)).toFixed(1)}s"></span>`;
-  }
-  if (!reduceMotion) {
-    const count = window.innerWidth < 700 ? 50 : 100;
-    for (let i = 0; i < count; i++) {
-      const common = `left:${rand(0, 100).toFixed(1)}%;animation-duration:${rand(9, 18).toFixed(1)}s;` +
-        `animation-delay:${(-rand(0, 18)).toFixed(1)}s;--drift:${rand(-40, 40).toFixed(0)}px;`;
-      if (newYear) {
-        const w = rand(4, 8);
-        const color = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
-        html += `<span class="xmas-confetti" style="${common}width:${w.toFixed(1)}px;height:${(w * 0.45).toFixed(1)}px;` +
-          `background:${color};opacity:${rand(0.6, 0.95).toFixed(2)};--spin:${rand(360, 1080).toFixed(0)}deg"></span>`;
-      } else {
-        const size = rand(2, 5).toFixed(1);
-        html += `<span class="xmas-flake" style="${common}width:${size}px;height:${size}px;opacity:${rand(0.35, 0.85).toFixed(2)}"></span>`;
+  // kept inside the given section (hero / menu banner / footer)
+  const addAmbient = (el, bokehCount, desktopCount, mobileCount) => {
+    const layer = document.createElement('div');
+    layer.className = 'xmas-ambient';
+    layer.setAttribute('aria-hidden', 'true');
+    let html = '';
+    for (let i = 0; i < bokehCount; i++) {
+      html += `<span class="xmas-bokeh" style="left:${rand(0, 100).toFixed(1)}%;top:${rand(5, 90).toFixed(1)}%;` +
+        `width:${rand(8, 26).toFixed(0)}px;animation-duration:${rand(6, 12).toFixed(1)}s;animation-delay:${(-rand(0, 12)).toFixed(1)}s"></span>`;
+    }
+    if (!reduceMotion) {
+      const count = window.innerWidth < 700 ? mobileCount : desktopCount;
+      for (let i = 0; i < count; i++) {
+        const common = `left:${rand(0, 100).toFixed(1)}%;animation-duration:${rand(9, 18).toFixed(1)}s;` +
+          `animation-delay:${(-rand(0, 18)).toFixed(1)}s;--drift:${rand(-40, 40).toFixed(0)}px;`;
+        if (newYear) {
+          const w = rand(4, 8);
+          const color = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+          html += `<span class="xmas-confetti" style="${common}width:${w.toFixed(1)}px;height:${(w * 0.45).toFixed(1)}px;` +
+            `background:${color};opacity:${rand(0.6, 0.95).toFixed(2)};--spin:${rand(360, 1080).toFixed(0)}deg"></span>`;
+        } else {
+          const size = rand(2, 5).toFixed(1);
+          html += `<span class="xmas-flake" style="${common}width:${size}px;height:${size}px;opacity:${rand(0.35, 0.85).toFixed(2)}"></span>`;
+        }
       }
     }
-  }
-  ambient.innerHTML = html;
-  const overlay = stage.querySelector('.hero-overlay');
-  if (overlay) overlay.after(ambient); else stage.prepend(ambient);
-  const setHeight = () => ambient.style.setProperty('--fall', stage.offsetHeight + 20 + 'px');
-  setHeight();
-  window.addEventListener('resize', setHeight);
+    layer.innerHTML = html;
+    const overlay = el.querySelector('.hero-overlay');
+    if (overlay) overlay.after(layer); else el.prepend(layer);
+    const setHeight = () => layer.style.setProperty('--fall', el.offsetHeight + 20 + 'px');
+    setHeight();
+    window.addEventListener('resize', setHeight);
+    return layer;
+  };
+
+  if (footer) addAmbient(footer, 6, 70, 40);
+
+  const stage = document.querySelector('.hero, .menu-banner');
+  if (!stage) return;
+  const ambient = addAmbient(stage, 14, 100, 50);
 
   // Tap / click anywhere on the hero to release a small burst of snow
   // (or gold confetti for New Year) from that spot

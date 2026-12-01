@@ -1827,3 +1827,14 @@ body.modal-open { overflow: hidden; }
     animation: none;
   }
 }
+
+/* Footer snow: keep the footer content and ornament above the snow layer */
+.theme-december .site-footer > .footer-grid,
+.theme-december .site-footer > .footer-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.theme-december .xmas-footer-ornament {
+  z-index: 3;
+}
