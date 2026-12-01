@@ -314,6 +314,24 @@
   .login-card .lang-switch { position: absolute; top: 14px; right: 14px; }
 
   /* ---------- Responsive ---------- */
+  /* ---------- Monthly PDF report ---------- */
+  .report-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 18px; margin-bottom: 20px; }
+  .report-text { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .report-text .icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--gold-soft); color: #b8741a; flex-shrink: 0; }
+  .report-text .icon svg { width: 20px; height: 20px; }
+  .report-text strong { display: block; font-size: 0.95rem; }
+  .report-text span { display: block; font-size: 0.82rem; color: var(--text-2); }
+  .report-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .report-actions select {
+    border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; font: inherit; font-size: 0.88rem;
+    background: var(--surface); color: var(--text); min-width: 160px;
+  }
+  .report-actions .btn-primary { width: auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: 0.88rem; }
+  .report-actions .btn-primary svg { width: 16px; height: 16px; }
+  .report-status { width: 100%; font-size: 0.82rem; color: var(--text-2); }
+  .report-status:empty { display: none; }
+  .report-status.err { color: var(--bad); }
+
   @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 860px) {
     .app { grid-template-columns: minmax(0, 1fr); }
@@ -476,6 +494,24 @@
             <button type="button" class="arrow" id="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
             <button type="button" class="today-btn" id="today-btn" data-i18n="current"></button>
           </div>
+        </div>
+
+        <div class="panel report-bar">
+          <div class="report-text">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+            <div>
+              <strong data-i18n="reportTitle"></strong>
+              <span data-i18n="reportHint"></span>
+            </div>
+          </div>
+          <div class="report-actions">
+            <select id="report-month" aria-label="Mois"></select>
+            <button type="button" class="btn-primary" id="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span data-i18n="reportBtn"></span>
+            </button>
+          </div>
+          <p class="report-status" id="report-status" role="status"></p>
         </div>
 
         <div class="channels" id="channels">
@@ -655,6 +691,30 @@
       bannerLoading: 'Chargement...',
       bannerLoadError: 'Impossible de charger l’annonce actuelle.',
       storageWarning: 'Stockage non configuré côté serveur.',
+      reportTitle: 'Rapport mensuel (PDF)',
+      reportHint: 'Scans QR et visites par liens d’un mois, prêts à imprimer ou à partager.',
+      reportBtn: 'Télécharger le PDF',
+      reportMonth: 'Mois du rapport',
+      reportGenerating: 'Création du PDF…',
+      reportError: 'Impossible de créer le PDF. Vérifiez votre connexion internet et réessayez.',
+      reportDocTitle: 'Rapport mensuel des visites',
+      reportGenerated: 'Généré le {date}',
+      reportInProgress: 'Mois en cours · données jusqu’au {date}',
+      reportOfTotal: 'du total',
+      reportTotal: 'Total visiteurs',
+      reportAvg: '{n} par jour en moyenne',
+      reportBestDay: 'Meilleur jour : {day} ({n})',
+      reportVs: 'vs mois précédent ({n})',
+      reportVsSame: 'vs même période le mois précédent ({n})',
+      reportChart: 'Visiteurs par jour',
+      reportSources: 'Provenance des visites par liens',
+      reportPages: 'Pages d’arrivée',
+      reportDaily: 'Détail par jour',
+      reportSummary: 'Récapitulatif de tous les mois',
+      reportNotes: 'Comment les visites sont comptées',
+      reportPage: 'Page {n} / {total}',
+      reportNoVisits: 'Aucune visite enregistrée',
+      colDate: 'Date', colMonth: 'Mois', colSource: 'Source', colPage: 'Page',
       locale: 'fr-FR'
     },
     en: {
@@ -726,6 +786,30 @@
       bannerLoading: 'Loading...',
       bannerLoadError: 'Could not load the current announcement.',
       storageWarning: 'Storage is not configured on the server.',
+      reportTitle: 'Monthly report (PDF)',
+      reportHint: 'QR scans and link visits for one month, ready to print or share.',
+      reportBtn: 'Download PDF',
+      reportMonth: 'Report month',
+      reportGenerating: 'Creating the PDF…',
+      reportError: 'Could not create the PDF. Check your internet connection and try again.',
+      reportDocTitle: 'Monthly visitor report',
+      reportGenerated: 'Generated on {date}',
+      reportInProgress: 'Month in progress · data up to {date}',
+      reportOfTotal: 'of total',
+      reportTotal: 'Total visitors',
+      reportAvg: '{n} per day on average',
+      reportBestDay: 'Busiest day: {day} ({n})',
+      reportVs: 'vs previous month ({n})',
+      reportVsSame: 'vs same point last month ({n})',
+      reportChart: 'Visitors per day',
+      reportSources: 'Where link visits come from',
+      reportPages: 'Pages people open first',
+      reportDaily: 'Day by day',
+      reportSummary: 'All months at a glance',
+      reportNotes: 'How visits are counted',
+      reportPage: 'Page {n} of {total}',
+      reportNoVisits: 'No visits recorded',
+      colDate: 'Date', colMonth: 'Month', colSource: 'Source', colPage: 'Page',
       locale: 'en-GB'
     }
   };
@@ -1089,6 +1173,7 @@
     $('today-btn').hidden = isCurrent;
 
     renderChannels(period, elapsedEnd, elapsedDays);
+    populateReportMonths();
 
     const total = elapsedDays ? sumRange(period.start, elapsedEnd) : 0;
     const prev = periodFor(mode, shiftAnchor(mode, state.anchor, -1));
@@ -1220,6 +1305,331 @@
     render();
   }
 
+  // ---------- Monthly PDF report ----------
+  // jsPDF is only downloaded when someone actually asks for a report.
+  const JSPDF_URLS = [
+    'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+    'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+  ];
+  let jsPdfPromise = null;
+  function loadScript(url) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = url;
+      s.onload = resolve;
+      s.onerror = () => { s.remove(); reject(new Error('load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  async function loadJsPdf() {
+    if (window.jspdf) return window.jspdf.jsPDF;
+    if (!jsPdfPromise) {
+      jsPdfPromise = (async () => {
+        for (const url of JSPDF_URLS) {
+          try { await loadScript(url); if (window.jspdf) return window.jspdf.jsPDF; } catch (err) {}
+        }
+        throw new Error('jsPDF unavailable');
+      })();
+      jsPdfPromise.catch(() => { jsPdfPromise = null; });
+    }
+    return jsPdfPromise;
+  }
+
+  let reportMonthPicked = false;
+  function populateReportMonths() {
+    const sel = $('report-month');
+    const keep = reportMonthPicked ? sel.value : '';
+    const first = parts(state.earliest), last = parts(state.today);
+    const firstStart = monthStart(first.y, first.m);
+    let html = '';
+    for (let ts = monthStart(last.y, last.m); ts >= firstStart; ts = monthStart(parts(ts).y, parts(ts).m - 1)) {
+      const p = parts(ts);
+      html += `<option value="${toISO(ts)}">${capitalize(L().months[p.m])} ${p.y}</option>`;
+    }
+    sel.innerHTML = html;
+    const fallback = toISO(periodFor('month', state.mode === 'month' ? state.anchor : state.today).start);
+    sel.value = keep || fallback;
+    if (!sel.value) sel.selectedIndex = 0;
+    sel.setAttribute('aria-label', t('reportMonth'));
+  }
+
+  function buildReport(jsPDF, start) {
+    const clean = s => String(s)
+      .replace(/[  ]/g, ' ').replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/…/g, '...');
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const W = 210, H = 297, M = 16, CW = W - 2 * M;
+    const C = {
+      navy: [28, 20, 16], navy2: [42, 31, 24], gold: [242, 167, 59], goldSoft: [253, 242, 222],
+      qr: [37, 99, 235], links: [242, 167, 59], text: [28, 20, 16], text2: [90, 80, 72],
+      muted: [138, 127, 115], border: [230, 228, 225], soft: [248, 247, 245], good: [21, 128, 61], bad: [185, 28, 28], white: [255, 255, 255]
+    };
+    const fill = c => doc.setFillColor(...c);
+    const stroke = c => doc.setDrawColor(...c);
+    const color = c => doc.setTextColor(...c);
+    const font = (size, style = 'normal') => { doc.setFont('helvetica', style); doc.setFontSize(size); };
+    const text = (s, x, y, opts) => doc.text(clean(s), x, y, opts);
+
+    // ----- Numbers for the month -----
+    const p = parts(start);
+    const end = monthStart(p.y, p.m + 1) - DAY;
+    const monthName = `${capitalize(L().months[p.m])} ${p.y}`;
+    const lastDay = Math.min(end, state.today);
+    const elapsed = start <= state.today ? Math.round((lastDay - start) / DAY) + 1 : 0;
+    const isCurrent = elapsed > 0 && state.today <= end;
+    const sum = (a, b, ch) => (elapsed ? sumRange(a, b, ch) : 0);
+    const qr = sum(start, lastDay, 'qr');
+    const links = sum(start, lastDay, 'links');
+    const total = qr + links;
+    const prevStart = monthStart(p.y, p.m - 1);
+    const prevEnd = isCurrent ? Math.min(start - DAY, prevStart + (elapsed - 1) * DAY) : start - DAY;
+    const prev = { qr: sum(prevStart, prevEnd, 'qr'), links: sum(prevStart, prevEnd, 'links') };
+    prev.all = prev.qr + prev.links;
+
+    const change = (cur, before) => {
+      if (!before && !cur) return { label: fmtPct(0), c: C.muted };
+      if (!before) return { label: '+ ' + t('badgeNew'), c: C.good };
+      const v = ((cur - before) / before) * 100;
+      if (Math.abs(v) < 0.5) return { label: fmtPct(0), c: C.muted };
+      const n = Math.abs(v).toLocaleString(L().locale, { maximumFractionDigits: Math.abs(v) < 10 ? 1 : 0 });
+      return { label: (v > 0 ? '+' : '-') + fmtPct(n), c: v > 0 ? C.good : C.bad };
+    };
+    const vsLabel = n => t(isCurrent ? 'reportVsSame' : 'reportVs', { n: fmtNum(n) });
+
+    // ----- Page furniture -----
+    let y = 0;
+    const newPage = () => { doc.addPage(); y = M; };
+    const ensure = need => { if (y + need > H - 20) newPage(); };
+    // Keep a heading on the same page as the first rows of what follows it
+    const sectionTitle = (title, need = 30) => {
+      ensure(12 + need);
+      font(11.5, 'bold'); color(C.text); text(title, M, y + 5);
+      fill(C.gold); doc.rect(M, y + 7.2, 12, 0.9, 'F');
+      y += 12;
+    };
+
+    // Header band
+    fill(C.navy); doc.rect(0, 0, W, 40, 'F');
+    fill(C.gold); doc.rect(0, 40, W, 1.2, 'F');
+    font(9, 'bold'); color(C.gold); text('ALEX BRAISE', M, 13);
+    font(19, 'bold'); color(C.white); text(t('reportDocTitle'), M, 24);
+    font(12, 'normal'); color(C.gold); text(monthName, M, 32.5);
+    const nowTs = new Date();
+    font(8, 'normal'); color([201, 190, 178]);
+    text(t('reportGenerated', { date: nowTs.toLocaleDateString(L().locale, { day: 'numeric', month: 'long', year: 'numeric' }) }), W - M, 13, { align: 'right' });
+    if (isCurrent) text(t('reportInProgress', { date: fmtDay(state.today, true) }), W - M, 18.5, { align: 'right' });
+    text('Bonamoussadi · Logpom Adem', W - M, 32.5, { align: 'right' });
+    y = 50;
+
+    // KPI cards
+    const gap = 5, cardW = (CW - 2 * gap) / 3, cardH = 33;
+    let best = null;
+    for (let d = start; d <= lastDay && elapsed; d += DAY) {
+      const c = countOn(d, 'all');
+      if (c > 0 && (!best || c > best.count)) best = { d, count: c };
+    }
+    const avg = elapsed ? total / elapsed : 0;
+    const avgText = avg < 10 ? avg.toLocaleString(L().locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : fmtNum(avg);
+    const cards = [
+      { label: t('chQr'), value: qr, accent: C.qr, line1: `${fmtPct(pct(qr, total))} ${t('reportOfTotal')}`, ch: change(qr, prev.qr), before: prev.qr },
+      { label: t('chLinks'), value: links, accent: C.links, line1: `${fmtPct(pct(links, total))} ${t('reportOfTotal')}`, ch: change(links, prev.links), before: prev.links },
+      { label: t('reportTotal'), value: total, accent: C.navy, line1: t('reportAvg', { n: avgText }), ch: change(total, prev.all), before: prev.all }
+    ];
+    cards.forEach((c, i) => {
+      const x = M + i * (cardW + gap);
+      fill(C.soft); stroke(C.border); doc.setLineWidth(0.25);
+      doc.roundedRect(x, y, cardW, cardH, 2.5, 2.5, 'FD');
+      fill(c.accent); doc.rect(x, y + 4, 1.4, cardH - 8, 'F');
+      font(8, 'bold'); color(C.text2); text(c.label.toUpperCase(), x + 5, y + 7.5);
+      font(21, 'bold'); color(C.text); text(fmtNum(c.value), x + 5, y + 18.5);
+      font(7.5, 'normal'); color(C.text2); text(c.line1, x + 5, y + 24);
+      font(7.5, 'bold'); color(c.ch.c); text(c.ch.label, x + 5, y + 29);
+      const w = doc.getTextWidth(clean(c.ch.label));
+      font(7.5, 'normal'); color(C.muted); text(vsLabel(c.before), x + 6.5 + w, y + 29);
+    });
+    y += cardH + 6;
+    font(8.5, 'normal'); color(C.text2);
+    text(best ? t('reportBestDay', { day: `${fmtWeekday(best.d)} ${fmtDay(best.d, true)}`, n: `${fmtNum(best.count)} ${t(best.count === 1 ? 'visit' : 'visits')}` }) : t('reportNoVisits'), M, y);
+    y += 9;
+
+    // Daily chart (stacked: QR at the bottom, links on top)
+    sectionTitle(t('reportChart'), 56);
+    font(7.5, 'normal');
+    const legend = [[t('chQr'), C.qr], [t('chLinks'), C.links]];
+    let lx = W - M;
+    legend.slice().reverse().forEach(([label, c]) => {
+      const w = doc.getTextWidth(clean(label));
+      color(C.text2); text(label, lx, y - 7, { align: 'right' });
+      fill(c); doc.rect(lx - w - 4, y - 9.3, 2.6, 2.6, 'F');
+      lx -= w + 10;
+    });
+    const chartH = 50, axisW = 9, plotW = CW - axisW, plotH = chartH - 7, base = y + plotH, left = M + axisW;
+    const days = [];
+    for (let d = start; d <= end; d += DAY) {
+      const done = d <= state.today;
+      days.push({ d, qr: done ? countOn(d, 'qr') : 0, links: done ? countOn(d, 'links') : 0 });
+    }
+    const max = niceMax(Math.max(0, ...days.map(v => v.qr + v.links)));
+    doc.setLineWidth(0.2); stroke(C.border); font(6.5, 'normal'); color(C.muted);
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => {
+      const yy = base - f * plotH;
+      doc.line(left, yy, left + plotW, yy);
+      text(fmtNum(f * max), left - 2, yy + 1, { align: 'right' });
+    });
+    const slot = plotW / days.length, bw = slot * 0.62;
+    font(5.8, 'normal');
+    days.forEach((v, i) => {
+      const bx = left + i * slot + (slot - bw) / 2;
+      const hq = (v.qr / max) * plotH, hl = (v.links / max) * plotH;
+      if (hq) { fill(C.qr); doc.rect(bx, base - hq, bw, hq, 'F'); }
+      if (hl) { fill(C.links); doc.rect(bx, base - hq - hl, bw, hl, 'F'); }
+      color(v.d > state.today ? [200, 195, 190] : C.muted);
+      text(String(parts(v.d).d), bx + bw / 2, base + 4, { align: 'center' });
+    });
+    y += chartH + 6;
+
+    // Generic table with page breaks
+    function table(cols, rows, opts = {}) {
+      const rowH = 6.8, headH = 8;
+      const widths = cols.map(c => c.w * CW);
+      const drawHead = () => {
+        fill(C.navy2); doc.rect(M, y, CW, headH, 'F');
+        font(8, 'bold'); color(C.white);
+        let x = M;
+        cols.forEach((c, i) => {
+          text(c.title, c.align === 'right' ? x + widths[i] - 3 : x + 3, y + 5.3, c.align === 'right' ? { align: 'right' } : undefined);
+          x += widths[i];
+        });
+        y += headH;
+      };
+      ensure(headH + rowH * Math.min(rows.length + 1, 4));
+      drawHead();
+      const all = opts.total ? rows.concat([opts.total]) : rows;
+      if (!rows.length) {
+        font(8.5, 'normal'); color(C.muted); text(opts.empty || t('reportNoVisits'), M + 3, y + 4.8); y += rowH;
+      }
+      all.forEach((r, idx) => {
+        const isTotal = opts.total && idx === all.length - 1;
+        if (y + rowH > H - 20) { newPage(); drawHead(); }
+        if (isTotal) { fill(C.goldSoft); doc.rect(M, y, CW, rowH, 'F'); }
+        else if (opts.highlight === idx) { fill(C.goldSoft); doc.rect(M, y, CW, rowH, 'F'); }
+        else if (idx % 2 === 1) { fill(C.soft); doc.rect(M, y, CW, rowH, 'F'); }
+        font(8.5, isTotal || opts.highlight === idx ? 'bold' : 'normal');
+        let x = M;
+        r.forEach((cell, i) => {
+          color(cols[i].color && !isTotal ? cols[i].color : C.text);
+          const right = cols[i].align === 'right';
+          text(cell, right ? x + widths[i] - 3 : x + 3, y + 4.8, right ? { align: 'right' } : undefined);
+          x += widths[i];
+        });
+        y += rowH;
+      });
+      stroke(C.border); doc.setLineWidth(0.25); doc.line(M, y, M + CW, y);
+      y += 8;
+    }
+
+    // Where link visits come from + landing pages
+    const sources = elapsed ? tally(start, lastDay, 'sources') : {};
+    const sourceRows = SOURCE_KEYS.filter(k => sources[k]).sort((a, b) => sources[b] - sources[a])
+      .map(k => [L().sources[k], fmtNum(sources[k]), fmtPct(pct(sources[k], links))]);
+    sectionTitle(t('reportSources'), 8 + 6.8 * Math.min(sourceRows.length + 1, 4));
+    table([
+      { title: t('colSource'), w: 0.6 },
+      { title: t('colVisits'), w: 0.2, align: 'right' },
+      { title: t('colShare'), w: 0.2, align: 'right' }
+    ], sourceRows, sourceRows.length ? { total: [t('colTotal'), fmtNum(links), fmtPct(100)] } : {});
+
+    const pages = {};
+    for (let d = start; d <= lastDay && elapsed; d += DAY) {
+      const day = state.days[toISO(d)];
+      if (day) for (const k in day.p) pages[k] = (pages[k] || 0) + day.p[k];
+    }
+    const pageTotal = sumValues(pages);
+    sectionTitle(t('reportPages'), 8 + 6.8 * 2);
+    table([
+      { title: t('colPage'), w: 0.6 },
+      { title: t('colVisits'), w: 0.2, align: 'right' },
+      { title: t('colShare'), w: 0.2, align: 'right' }
+    ], pageTotal ? PAGE_KEYS.map(k => [L().pages[k], fmtNum(pages[k] || 0), fmtPct(pct(pages[k] || 0, pageTotal))]) : []);
+
+    // Day by day
+    newPage();
+    sectionTitle(`${t('reportDaily')} · ${monthName}`);
+    const dailyRows = [];
+    for (let d = start; d <= lastDay && elapsed; d += DAY) {
+      const q = countOn(d, 'qr'), l = countOn(d, 'links');
+      dailyRows.push([`${fmtWeekday(d)} ${fmtDay(d, true)}`, fmtNum(q), fmtNum(l), fmtNum(q + l)]);
+    }
+    table([
+      { title: t('colDate'), w: 0.4 },
+      { title: t('chQr'), w: 0.2, align: 'right', color: C.qr },
+      { title: t('chLinks'), w: 0.22, align: 'right', color: [184, 116, 26] },
+      { title: t('colTotal'), w: 0.18, align: 'right' }
+    ], dailyRows, dailyRows.length ? { total: [t('colTotal'), fmtNum(qr), fmtNum(links), fmtNum(total)] } : {});
+
+    // Every month since tracking started
+    sectionTitle(t('reportSummary'), 8 + 6.8 * 4);
+    const summaryRows = [];
+    let highlight = -1, sQr = 0, sLinks = 0;
+    const first = parts(state.earliest);
+    for (let ts = monthStart(first.y, first.m); ts <= state.today; ts = monthStart(parts(ts).y, parts(ts).m + 1)) {
+      const mp = parts(ts);
+      const mEnd = Math.min(monthStart(mp.y, mp.m + 1) - DAY, state.today);
+      const q = sumRange(ts, mEnd, 'qr'), l = sumRange(ts, mEnd, 'links');
+      sQr += q; sLinks += l;
+      if (ts === start) highlight = summaryRows.length;
+      summaryRows.push([`${capitalize(L().months[mp.m])} ${mp.y}`, fmtNum(q), fmtNum(l), fmtNum(q + l)]);
+    }
+    table([
+      { title: t('colMonth'), w: 0.4 },
+      { title: t('chQr'), w: 0.2, align: 'right', color: C.qr },
+      { title: t('chLinks'), w: 0.22, align: 'right', color: [184, 116, 26] },
+      { title: t('colTotal'), w: 0.18, align: 'right' }
+    ], summaryRows, { highlight, total: [t('colTotal'), fmtNum(sQr), fmtNum(sLinks), fmtNum(sQr + sLinks)] });
+
+    // Notes on how things are counted
+    const notes = [t('footAll'), t('howCounted2')].map(clean);
+    font(7.8, 'normal');
+    const lines = notes.flatMap(n => doc.splitTextToSize(n, CW));
+    ensure(10 + lines.length * 3.6);
+    font(9, 'bold'); color(C.text); text(t('reportNotes'), M, y + 2);
+    font(7.8, 'normal'); color(C.text2);
+    doc.text(lines, M, y + 7.5, { lineHeightFactor: 1.35 });
+
+    // Footer on every page
+    const count = doc.getNumberOfPages();
+    for (let i = 1; i <= count; i++) {
+      doc.setPage(i);
+      stroke(C.border); doc.setLineWidth(0.25); doc.line(M, H - 13, W - M, H - 13);
+      font(7.5, 'normal'); color(C.muted);
+      text(`Alex Braise · alexbraise.com · ${t('reportDocTitle')} · ${monthName}`, M, H - 8.5);
+      text(t('reportPage', { n: i, total: count }), W - M, H - 8.5, { align: 'right' });
+    }
+    doc.setProperties({ title: clean(`Alex Braise - ${t('reportDocTitle')} - ${monthName}`), author: 'Alex Braise' });
+    return doc;
+  }
+
+  async function downloadReport() {
+    const btn = $('report-btn');
+    const status = $('report-status');
+    btn.disabled = true;
+    status.className = 'report-status';
+    status.textContent = t('reportGenerating');
+    try {
+      const jsPDF = await loadJsPdf();
+      const start = parseISO($('report-month').value);
+      const doc = buildReport(jsPDF, start);
+      const p = parts(start);
+      doc.save(`alex-braise-${lang === 'fr' ? 'rapport' : 'report'}-${p.y}-${String(p.m + 1).padStart(2, '0')}.pdf`);
+      status.textContent = '';
+    } catch (err) {
+      console.error(err);
+      status.className = 'report-status err';
+      status.textContent = t('reportError');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   // ---------- Announcement banner editor ----------
   const frField = () => $('banner-fr');
   const enField = () => $('banner-en');
@@ -1321,6 +1731,8 @@
   $('next').addEventListener('click', () => { state.anchor = Math.min(shiftAnchor(state.mode, state.anchor, 1), state.today); render(); });
   $('today-btn').addEventListener('click', () => { state.anchor = state.today; render(); });
   $('banner-save-btn').addEventListener('click', saveBanner);
+  $('report-month').addEventListener('change', () => { reportMonthPicked = true; });
+  $('report-btn').addEventListener('click', downloadReport);
 
   let resizeTimer;
   window.addEventListener('resize', () => {
