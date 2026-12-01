@@ -1550,3 +1550,212 @@ body.modal-open { overflow: hidden; }
     animation: none;
   }
 }
+
+/* ---------- December festive theme ----------
+   Only active while <html> has .theme-december, which script.js adds
+   from Dec 1 to Dec 31. Outside December none of this applies.
+   Palette: brand gold + deep evergreen + a touch of berry red. */
+.theme-december {
+  --xmas-gold: #E3BE6A;
+  --xmas-gold-deep: #B8862F;
+  --xmas-gold-light: #F7E2A6;
+}
+
+.xmas-star {
+  width: 10px;
+  height: 10px;
+  fill: var(--xmas-gold);
+  flex-shrink: 0;
+}
+
+/* Header: gold hairline with a slow shimmer instead of the red rule */
+.theme-december .site-header {
+  border-bottom: none;
+}
+
+.theme-december .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--xmas-gold-deep) 15%, var(--xmas-gold-light) 30%, var(--xmas-gold-deep) 45%, var(--xmas-gold) 60%, var(--xmas-gold-light) 75%, var(--xmas-gold-deep) 85%, transparent);
+  background-size: 200% 100%;
+  animation: xmas-shimmer 9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes xmas-shimmer {
+  from { background-position: 0 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Logo: double gold ring + holly sprig on the right */
+.theme-december .site-header .brand {
+  position: relative;
+}
+
+.theme-december .logo-img {
+  box-shadow:
+    0 0 0 2px var(--xmas-gold),
+    0 0 0 4px var(--color-dark-soft),
+    0 0 0 5px rgba(227, 190, 106, 0.45),
+    0 0 18px rgba(227, 190, 106, 0.25);
+}
+
+.xmas-holly {
+  position: absolute;
+  left: 34px;
+  top: -8px;
+  width: 34px;
+  height: 26px;
+  transform: rotate(14deg);
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+
+/* Seasonal lockup above the main title */
+.xmas-season {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--xmas-gold);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.xmas-season-line {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--xmas-gold));
+}
+
+.xmas-season-line:last-child {
+  background: linear-gradient(90deg, var(--xmas-gold), transparent);
+}
+
+@media (max-width: 480px) {
+  .xmas-season { gap: 8px; letter-spacing: 2.5px; font-size: 0.7rem; }
+  .xmas-season-line { width: 28px; }
+}
+
+/* Hero / menu banner: warm candle-light glow */
+.theme-december .hero-overlay {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(227, 190, 106, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(20, 28, 22, 0.5) 0%, rgba(28, 20, 16, 0.78) 100%);
+}
+
+.theme-december .menu-banner {
+  position: relative;
+  overflow: hidden;
+  border-bottom: none;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(227, 190, 106, 0.16), transparent 70%),
+    var(--color-dark-soft);
+}
+
+.theme-december .menu-banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--xmas-gold-deep) 20%, var(--xmas-gold-light) 50%, var(--xmas-gold-deep) 80%, transparent);
+}
+
+.theme-december .menu-banner > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.xmas-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-bokeh {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 226, 166, 0.55), rgba(227, 190, 106, 0.15) 55%, transparent 72%);
+  filter: blur(1.5px);
+  animation: xmas-bokeh ease-in-out infinite;
+}
+
+@keyframes xmas-bokeh {
+  0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.9); }
+  50% { opacity: 0.9; transform: translateY(-14px) scale(1.1); }
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
+  animation: xmas-fall linear infinite;
+}
+
+@keyframes xmas-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--drift, 0px), var(--fall, 700px), 0); }
+}
+
+/* Footer: gold hairline with a centred star medallion + seasonal wishes */
+.theme-december .site-footer {
+  position: relative;
+  border-top: 1px solid rgba(227, 190, 106, 0.45);
+}
+
+.xmas-footer-ornament {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-dark);
+  border: 1px solid rgba(227, 190, 106, 0.6);
+  box-shadow: 0 0 14px rgba(227, 190, 106, 0.25);
+}
+
+.xmas-footer-ornament .xmas-star {
+  width: 14px;
+  height: 14px;
+}
+
+.xmas-wishes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--xmas-gold);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-december .site-header::after,
+  .xmas-bokeh {
+    animation: none;
+  }
+}

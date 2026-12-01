@@ -135,7 +135,87 @@ const translations = {
   'Ajouter au panier pour commander': 'Add to Cart to Order',
   'Ajouté ✓': 'Added ✓',
   'Bonjour Alex Braise, je voudrais commander :': 'Hello Alex Braise, I would like to order:',
+  'Saison des Fêtes': 'Holiday Season',
+  'Toute l’équipe Alex Braise vous souhaite de joyeuses fêtes de fin d’année': 'The whole Alex Braise team wishes you happy holidays',
 };
+
+// December festive theme: switches itself on from Dec 1 to Dec 31 (visitor's
+// local date) and off again on Jan 1 — no code change needed either way.
+// Preview it in any month with ?theme=december in the URL.
+(function decemberTheme() {
+  const now = new Date();
+  const forced = new URLSearchParams(location.search).get('theme') === 'december';
+  if (!forced && now.getMonth() !== 11) return;
+
+  document.documentElement.classList.add('theme-december');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const STAR = '<svg class="xmas-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 14.2 9.8 23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2Z"/></svg>';
+
+  // Holly sprig on the top-right of the header logo
+  const brand = document.querySelector('.site-header .brand');
+  if (brand) {
+    brand.insertAdjacentHTML('afterbegin',
+      '<svg class="xmas-holly" viewBox="0 0 40 30" aria-hidden="true">' +
+      '<g fill="#1F5A37" stroke="#D9A441" stroke-width=".7" stroke-linejoin="round">' +
+      '<path d="M20 18C15 10 7 8 2 11c3 1.5 2.5 4 .5 6 4-.5 6.5 2 6.5 5 3.5-3 7-4 11-4Z"/>' +
+      '<path d="M20 18c5-8 13-10 18-7-3 1.5-2.5 4-.5 6-4-.5-6.5 2-6.5 5-3.5-3-7-4-11-4Z"/></g>' +
+      '<g fill="none" stroke="#D9A441" stroke-width=".5" opacity=".8"><path d="M20 18C14 14 9 12.5 4 12.5"/><path d="M20 18c6-4 11-5.5 16-5.5"/></g>' +
+      '<g fill="#B3121B"><circle cx="20" cy="15.5" r="3"/><circle cx="16.6" cy="19" r="2.7"/><circle cx="23.4" cy="19" r="2.7"/></g>' +
+      '<g fill="#fff" opacity=".55"><circle cx="19" cy="14.5" r=".9"/><circle cx="15.8" cy="18.1" r=".8"/><circle cx="22.6" cy="18.1" r=".8"/></g>' +
+      '</svg>');
+  }
+
+  // Seasonal title lockup above the main heading (home hero + menu banner)
+  const title = document.querySelector('.hero-inner h1, .menu-banner h1');
+  if (title) {
+    title.insertAdjacentHTML('beforebegin',
+      '<div class="xmas-season"><span class="xmas-season-line" aria-hidden="true"></span>' + STAR +
+      '<span class="xmas-season-text"><span class="i18n-plain">Saison des Fêtes</span> ' + now.getFullYear() + '</span>' +
+      STAR + '<span class="xmas-season-line" aria-hidden="true"></span></div>');
+  }
+
+  // Soft golden bokeh + fine falling snow, kept inside the hero / menu banner
+  const stage = document.querySelector('.hero, .menu-banner');
+  if (stage) {
+    const ambient = document.createElement('div');
+    ambient.className = 'xmas-ambient';
+    ambient.setAttribute('aria-hidden', 'true');
+    const rand = (min, max) => Math.random() * (max - min) + min;
+    let html = '';
+    for (let i = 0; i < 14; i++) {
+      html += `<span class="xmas-bokeh" style="left:${rand(0, 100).toFixed(1)}%;top:${rand(5, 90).toFixed(1)}%;` +
+        `width:${rand(8, 26).toFixed(0)}px;animation-duration:${rand(6, 12).toFixed(1)}s;animation-delay:${(-rand(0, 12)).toFixed(1)}s"></span>`;
+    }
+    if (!reduceMotion) {
+      const flakes = window.innerWidth < 700 ? 50 : 100;
+      for (let i = 0; i < flakes; i++) {
+        const size = rand(2, 5).toFixed(1);
+        html += `<span class="xmas-flake" style="left:${rand(0, 100).toFixed(1)}%;width:${size}px;height:${size}px;` +
+          `opacity:${rand(0.35, 0.85).toFixed(2)};animation-duration:${rand(9, 18).toFixed(1)}s;animation-delay:${(-rand(0, 18)).toFixed(1)}s;--drift:${rand(-40, 40).toFixed(0)}px"></span>`;
+      }
+    }
+    ambient.innerHTML = html;
+    const overlay = stage.querySelector('.hero-overlay');
+    if (overlay) overlay.after(ambient); else stage.prepend(ambient);
+    const setHeight = () => ambient.style.setProperty('--fall', stage.offsetHeight + 20 + 'px');
+    setHeight();
+    window.addEventListener('resize', setHeight);
+  }
+
+  // Footer: gold ornament on the top edge + seasonal wishes
+  const footer = document.querySelector('.site-footer');
+  if (footer) {
+    footer.insertAdjacentHTML('afterbegin', '<div class="xmas-footer-ornament" aria-hidden="true">' + STAR + '</div>');
+    const bottom = footer.querySelector('.footer-bottom');
+    if (bottom) {
+      bottom.insertAdjacentHTML('afterbegin',
+        '<p class="xmas-wishes">' + STAR +
+        '<span class="i18n-plain">Toute l’équipe Alex Braise vous souhaite de joyeuses fêtes de fin d’année</span>' +
+        STAR + '</p>');
+    }
+  }
+})();
 
 let currentLang = 'fr';
 
