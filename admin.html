@@ -322,15 +322,40 @@
   .report-text strong { display: block; font-size: 0.95rem; }
   .report-text span { display: block; font-size: 0.82rem; color: var(--text-2); }
   .report-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .report-actions select {
-    border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; font: inherit; font-size: 0.88rem;
-    background: var(--surface); color: var(--text); min-width: 160px;
-  }
   .report-actions .btn-primary { width: auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: 0.88rem; }
   .report-actions .btn-primary svg { width: 16px; height: 16px; }
-  .report-status { width: 100%; font-size: 0.82rem; color: var(--text-2); }
+
+  .report-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; }
+  .report-modal[hidden] { display: none; }
+  .report-modal-backdrop { position: absolute; inset: 0; background: rgba(28, 20, 16, 0.55); backdrop-filter: blur(2px); }
+  .report-modal-card {
+    position: relative; width: 100%; max-width: 440px; max-height: calc(100vh - 40px); overflow-y: auto;
+    background: var(--surface); border-radius: 16px; padding: 26px 24px 20px;
+    box-shadow: 0 24px 60px rgba(28, 20, 16, 0.35); text-align: center;
+  }
+  .report-modal-card h3 { font-size: 1.15rem; margin: 0 26px 6px; }
+  .report-modal-sub { font-size: 0.86rem; color: var(--text-2); margin-bottom: 18px; }
+  .report-modal-x {
+    position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; display: grid; place-items: center;
+    border: none; background: var(--surface-2); color: var(--text-2); border-radius: 8px; padding: 0;
+  }
+  .report-modal-x svg { width: 16px; height: 16px; }
+  .report-months { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .report-month {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 11px; padding: 12px 14px; font: inherit; transition: border-color 0.15s, background 0.15s;
+  }
+  .report-month strong { font-size: 0.95rem; }
+  .report-month small { font-size: 0.75rem; color: var(--muted); }
+  .report-month:hover, .report-month:focus-visible { border-color: var(--gold); background: var(--gold-soft); outline: none; }
+  .report-month:disabled { opacity: 0.6; cursor: wait; }
+  .report-month.busy { border-color: var(--gold); background: var(--gold-soft); }
+  .report-status { font-size: 0.84rem; color: var(--text-2); margin-top: 14px; }
   .report-status:empty { display: none; }
   .report-status.err { color: var(--bad); }
+  .report-cancel { margin-top: 16px; justify-content: center; width: 100%; }
+  @media (max-width: 420px) { .report-months { grid-template-columns: 1fr; } }
 
   @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 860px) {
@@ -505,13 +530,11 @@
             </div>
           </div>
           <div class="report-actions">
-            <select id="report-month" aria-label="Mois"></select>
-            <button type="button" class="btn-primary" id="report-btn">
+            <button type="button" class="btn-primary" id="report-btn" aria-haspopup="dialog">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
               <span data-i18n="reportBtn"></span>
             </button>
           </div>
-          <p class="report-status" id="report-status" role="status"></p>
         </div>
 
         <div class="channels" id="channels">
@@ -615,6 +638,21 @@
     </main>
   </div>
 
+  <!-- ===== "Which month?" dialog for the PDF report ===== -->
+  <div class="report-modal" id="report-modal" hidden>
+    <div class="report-modal-backdrop" data-report-close></div>
+    <div class="report-modal-card" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+      <button type="button" class="report-modal-x" data-report-close aria-label="Fermer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h3 id="report-modal-title" data-i18n="reportAsk"></h3>
+      <p class="report-modal-sub" data-i18n="reportAskSub"></p>
+      <div class="report-months" id="report-months"></div>
+      <p class="report-status" id="report-status" role="status"></p>
+      <button type="button" class="btn-ghost report-cancel" data-report-close data-i18n="reportCancel"></button>
+    </div>
+  </div>
+
 <script>
   const DAY = 86400000;
   const PAGE_KEYS = ['home', 'menu'];
@@ -694,7 +732,12 @@
       reportTitle: 'Rapport mensuel (PDF)',
       reportHint: 'Scans QR et visites par liens d’un mois, prêts à imprimer ou à partager.',
       reportBtn: 'Télécharger le PDF',
-      reportMonth: 'Mois du rapport',
+      reportAsk: 'Quel mois souhaitez-vous télécharger ?',
+      reportAskSub: 'Choisissez un mois : le rapport PDF sera créé et téléchargé aussitôt.',
+      reportCancel: 'Annuler',
+      reportMonthCurrent: 'Mois en cours',
+      reportMonthVisitors: '{n} visiteurs',
+      reportDone: 'PDF prêt ✓',
       reportGenerating: 'Création du PDF…',
       reportError: 'Impossible de créer le PDF. Vérifiez votre connexion internet et réessayez.',
       reportDocTitle: 'Rapport mensuel des visites',
@@ -789,7 +832,12 @@
       reportTitle: 'Monthly report (PDF)',
       reportHint: 'QR scans and link visits for one month, ready to print or share.',
       reportBtn: 'Download PDF',
-      reportMonth: 'Report month',
+      reportAsk: 'Which month would you like to download?',
+      reportAskSub: 'Pick a month: the PDF report will be created and downloaded straight away.',
+      reportCancel: 'Cancel',
+      reportMonthCurrent: 'Month in progress',
+      reportMonthVisitors: '{n} visitors',
+      reportDone: 'PDF ready ✓',
       reportGenerating: 'Creating the PDF…',
       reportError: 'Could not create the PDF. Check your internet connection and try again.',
       reportDocTitle: 'Monthly visitor report',
@@ -1173,7 +1221,6 @@
     $('today-btn').hidden = isCurrent;
 
     renderChannels(period, elapsedEnd, elapsedDays);
-    populateReportMonths();
 
     const total = elapsedDays ? sumRange(period.start, elapsedEnd) : 0;
     const prev = periodFor(mode, shiftAnchor(mode, state.anchor, -1));
@@ -1271,6 +1318,7 @@
       $('login-page').hidden = true;
       $('app').hidden = false;
       render();
+      loadJsPdf().catch(() => {});
     } catch (err) {
       savePassword('');
       showLogin(err.status === 401 ? t('wrongPassword') : errorText(err));
@@ -1306,8 +1354,11 @@
   }
 
   // ---------- Monthly PDF report ----------
-  // jsPDF is only downloaded when someone actually asks for a report.
+  // jsPDF is served from this site (vendor/), with public CDNs as backup.
+  // It is preloaded right after sign-in so a click can build the PDF
+  // instantly — phones only allow a download/share while the tap is "fresh".
   const JSPDF_URLS = [
+    '/vendor/jspdf.umd.min.js',
     'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
     'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
   ];
@@ -1335,22 +1386,32 @@
     return jsPdfPromise;
   }
 
-  let reportMonthPicked = false;
-  function populateReportMonths() {
-    const sel = $('report-month');
-    const keep = reportMonthPicked ? sel.value : '';
+  // "Which month?" dialog: one button per month since tracking started
+  function openReportDialog() {
     const first = parts(state.earliest), last = parts(state.today);
     const firstStart = monthStart(first.y, first.m);
     let html = '';
     for (let ts = monthStart(last.y, last.m); ts >= firstStart; ts = monthStart(parts(ts).y, parts(ts).m - 1)) {
       const p = parts(ts);
-      html += `<option value="${toISO(ts)}">${capitalize(L().months[p.m])} ${p.y}</option>`;
+      const end = Math.min(monthStart(p.y, p.m + 1) - DAY, state.today);
+      const isCurrent = ts <= state.today && state.today < monthStart(p.y, p.m + 1);
+      const n = sumRange(ts, end, 'all');
+      html += `<button type="button" class="report-month" data-month="${toISO(ts)}">
+        <strong>${capitalize(L().months[p.m])} ${p.y}</strong>
+        <small>${isCurrent ? t('reportMonthCurrent') + ' · ' : ''}${t('reportMonthVisitors', { n: fmtNum(n) })}</small>
+      </button>`;
     }
-    sel.innerHTML = html;
-    const fallback = toISO(periodFor('month', state.mode === 'month' ? state.anchor : state.today).start);
-    sel.value = keep || fallback;
-    if (!sel.value) sel.selectedIndex = 0;
-    sel.setAttribute('aria-label', t('reportMonth'));
+    $('report-months').innerHTML = html;
+    $('report-status').textContent = '';
+    $('report-status').className = 'report-status';
+    $('report-modal').hidden = false;
+    const firstBtn = $('report-months').querySelector('button');
+    if (firstBtn) firstBtn.focus();
+  }
+
+  function closeReportDialog() {
+    $('report-modal').hidden = true;
+    $('report-btn').focus();
   }
 
   function buildReport(jsPDF, start) {
@@ -1608,25 +1669,60 @@
     return doc;
   }
 
-  async function downloadReport() {
-    const btn = $('report-btn');
+  // Hand the finished PDF to the visitor in the way their device supports:
+  // iPhone/iPad -> share sheet ("Save to Files", WhatsApp, Mail…);
+  // everything else -> a normal file download.
+  async function deliverPdf(doc, filename) {
+    const blob = doc.output('blob');
+    const ua = navigator.userAgent;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS && typeof File === 'function' && navigator.canShare) {
+      const file = new File([blob], filename, { type: 'application/pdf' });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: filename });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return; // user closed the share sheet
+        }
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  async function downloadReport(monthIso, monthBtn) {
+    const buttons = $('report-months').querySelectorAll('button');
     const status = $('report-status');
-    btn.disabled = true;
+    buttons.forEach(b => { b.disabled = true; });
+    monthBtn.classList.add('busy');
     status.className = 'report-status';
     status.textContent = t('reportGenerating');
+    let step = 'load';
     try {
-      const jsPDF = await loadJsPdf();
-      const start = parseISO($('report-month').value);
+      const jsPDF = window.jspdf ? window.jspdf.jsPDF : await loadJsPdf();
+      step = 'build';
+      const start = parseISO(monthIso);
       const doc = buildReport(jsPDF, start);
       const p = parts(start);
-      doc.save(`alex-braise-${lang === 'fr' ? 'rapport' : 'report'}-${p.y}-${String(p.m + 1).padStart(2, '0')}.pdf`);
-      status.textContent = '';
+      step = 'save';
+      await deliverPdf(doc, `alex-braise-${lang === 'fr' ? 'rapport' : 'report'}-${p.y}-${String(p.m + 1).padStart(2, '0')}.pdf`);
+      status.textContent = t('reportDone');
+      setTimeout(() => { if (!$('report-modal').hidden) closeReportDialog(); }, 900);
     } catch (err) {
       console.error(err);
       status.className = 'report-status err';
-      status.textContent = t('reportError');
+      status.textContent = `${t('reportError')} [${step}: ${(err && err.message) || err}]`;
     } finally {
-      btn.disabled = false;
+      buttons.forEach(b => { b.disabled = false; });
+      monthBtn.classList.remove('busy');
     }
   }
 
@@ -1731,8 +1827,15 @@
   $('next').addEventListener('click', () => { state.anchor = Math.min(shiftAnchor(state.mode, state.anchor, 1), state.today); render(); });
   $('today-btn').addEventListener('click', () => { state.anchor = state.today; render(); });
   $('banner-save-btn').addEventListener('click', saveBanner);
-  $('report-month').addEventListener('change', () => { reportMonthPicked = true; });
-  $('report-btn').addEventListener('click', downloadReport);
+  $('report-btn').addEventListener('click', openReportDialog);
+  $('report-months').addEventListener('click', e => {
+    const b = e.target.closest('button[data-month]');
+    if (b && !b.disabled) downloadReport(b.dataset.month, b);
+  });
+  document.querySelectorAll('[data-report-close]').forEach(el => el.addEventListener('click', closeReportDialog));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('report-modal').hidden) closeReportDialog();
+  });
 
   let resizeTimer;
   window.addEventListener('resize', () => {
