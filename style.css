@@ -1753,9 +1753,77 @@ body.modal-open { overflow: hidden; }
   letter-spacing: 0.5px;
 }
 
+/* Menu page: gold ornament under each section title */
+.xmas-heading-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px auto 4px;
+}
+
+.xmas-heading-ornament span {
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--xmas-gold-deep));
+}
+
+.xmas-heading-ornament span:last-child {
+  background: linear-gradient(90deg, var(--xmas-gold-deep), transparent);
+}
+
+.xmas-heading-ornament .xmas-star {
+  width: 12px;
+  height: 12px;
+  fill: var(--xmas-gold-deep);
+}
+
+/* New Year (Dec 26–31): gold star on the logo + falling gold confetti */
+.xmas-logo-star {
+  filter: drop-shadow(0 0 4px rgba(247, 226, 166, 0.6));
+  animation: xmas-star-glint 3.5s ease-in-out infinite;
+}
+
+@keyframes xmas-star-glint {
+  0%, 100% { opacity: 1; transform: rotate(14deg) scale(1); }
+  50% { opacity: 0.75; transform: rotate(14deg) scale(0.88); }
+}
+
+.xmas-confetti {
+  position: absolute;
+  top: -10px;
+  border-radius: 1px;
+  animation: xmas-confetti-fall linear infinite;
+}
+
+@keyframes xmas-confetti-fall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg) rotateX(0deg); }
+  to { transform: translate3d(var(--drift, 0px), var(--fall, 700px), 0) rotate(var(--spin, 720deg)) rotateX(720deg); }
+}
+
+/* Tap-to-burst particles (snow at Christmas, gold confetti at New Year) */
+.xmas-burst {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+
+.xmas-burst-confetti {
+  border-radius: 1px;
+  box-shadow: 0 0 4px rgba(247, 226, 166, 0.6);
+}
+
+.theme-december .hero,
+.theme-december .menu-banner {
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .theme-december .site-header::after,
-  .xmas-bokeh {
+  .xmas-bokeh,
+  .xmas-logo-star {
     animation: none;
   }
 }

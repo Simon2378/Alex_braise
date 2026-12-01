@@ -64,7 +64,7 @@ const translations = {
   'Entier': 'Whole',
   'Demi': 'Half',
   'Braisé': 'Grilled',
-  'Petit': 'Small',
+  'Petite': 'Small',
   'Grand': 'Large',
   'Poulet Mayo': 'Chicken Mayo',
   'Poulet Yassa': 'Chicken Yassa',
@@ -136,72 +136,66 @@ const translations = {
   'Ajouté ✓': 'Added ✓',
   'Bonjour Alex Braise, je voudrais commander :': 'Hello Alex Braise, I would like to order:',
   'Saison des Fêtes': 'Holiday Season',
+  'Bonne Année': 'Happy New Year',
+  'Toute l’équipe Alex Braise vous souhaite une excellente nouvelle année': 'The whole Alex Braise team wishes you a wonderful New Year',
   'Toute l’équipe Alex Braise vous souhaite de joyeuses fêtes de fin d’année': 'The whole Alex Braise team wishes you happy holidays',
 };
 
 // December festive theme: switches itself on from Dec 1 to Dec 31 (visitor's
 // local date) and off again on Jan 1 — no code change needed either way.
-// Preview it in any month with ?theme=december in the URL.
+//   Dec 1–25  : Christmas mood (holly, snow, "Saison des Fêtes")
+//   Dec 26–31 : New Year mood  (gold star, gold confetti, "Bonne Année")
+// Preview in any month with ?theme=december or ?theme=newyear in the URL.
 (function decemberTheme() {
   const now = new Date();
-  const forced = new URLSearchParams(location.search).get('theme') === 'december';
+  const preview = new URLSearchParams(location.search).get('theme');
+  const forced = preview === 'december' || preview === 'newyear';
   if (!forced && now.getMonth() !== 11) return;
 
-  document.documentElement.classList.add('theme-december');
+  const newYear = preview === 'newyear' || (preview !== 'december' && now.getDate() >= 26);
+  const root = document.documentElement;
+  root.classList.add('theme-december');
+  if (newYear) root.classList.add('theme-newyear');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rand = (min, max) => Math.random() * (max - min) + min;
+  const CONFETTI_COLORS = ['#F7E2A6', '#E3BE6A', '#B8862F', '#FFF6DC', '#D9A441'];
 
   const STAR = '<svg class="xmas-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 14.2 9.8 23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2Z"/></svg>';
 
-  // Holly sprig on the top-right of the header logo
+  // Logo accent: holly sprig at Christmas, a gold sparkle star for New Year
   const brand = document.querySelector('.site-header .brand');
   if (brand) {
-    brand.insertAdjacentHTML('afterbegin',
-      '<svg class="xmas-holly" viewBox="0 0 40 30" aria-hidden="true">' +
-      '<g fill="#1F5A37" stroke="#D9A441" stroke-width=".7" stroke-linejoin="round">' +
-      '<path d="M20 18C15 10 7 8 2 11c3 1.5 2.5 4 .5 6 4-.5 6.5 2 6.5 5 3.5-3 7-4 11-4Z"/>' +
-      '<path d="M20 18c5-8 13-10 18-7-3 1.5-2.5 4-.5 6-4-.5-6.5 2-6.5 5-3.5-3-7-4-11-4Z"/></g>' +
-      '<g fill="none" stroke="#D9A441" stroke-width=".5" opacity=".8"><path d="M20 18C14 14 9 12.5 4 12.5"/><path d="M20 18c6-4 11-5.5 16-5.5"/></g>' +
-      '<g fill="#B3121B"><circle cx="20" cy="15.5" r="3"/><circle cx="16.6" cy="19" r="2.7"/><circle cx="23.4" cy="19" r="2.7"/></g>' +
-      '<g fill="#fff" opacity=".55"><circle cx="19" cy="14.5" r=".9"/><circle cx="15.8" cy="18.1" r=".8"/><circle cx="22.6" cy="18.1" r=".8"/></g>' +
-      '</svg>');
+    brand.insertAdjacentHTML('afterbegin', newYear
+      ? '<svg class="xmas-holly xmas-logo-star" viewBox="0 0 40 30" aria-hidden="true">' +
+        '<path d="M20 2l2.6 10.4L33 15l-10.4 2.6L20 28l-2.6-10.4L7 15l10.4-2.6Z" fill="#E3BE6A" stroke="#F7E2A6" stroke-width=".6"/>' +
+        '<path d="M33 3l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#F7E2A6"/></svg>'
+      : '<svg class="xmas-holly" viewBox="0 0 40 30" aria-hidden="true">' +
+        '<g fill="#1F5A37" stroke="#D9A441" stroke-width=".7" stroke-linejoin="round">' +
+        '<path d="M20 18C15 10 7 8 2 11c3 1.5 2.5 4 .5 6 4-.5 6.5 2 6.5 5 3.5-3 7-4 11-4Z"/>' +
+        '<path d="M20 18c5-8 13-10 18-7-3 1.5-2.5 4-.5 6-4-.5-6.5 2-6.5 5-3.5-3-7-4-11-4Z"/></g>' +
+        '<g fill="none" stroke="#D9A441" stroke-width=".5" opacity=".8"><path d="M20 18C14 14 9 12.5 4 12.5"/><path d="M20 18c6-4 11-5.5 16-5.5"/></g>' +
+        '<g fill="#B3121B"><circle cx="20" cy="15.5" r="3"/><circle cx="16.6" cy="19" r="2.7"/><circle cx="23.4" cy="19" r="2.7"/></g>' +
+        '<g fill="#fff" opacity=".55"><circle cx="19" cy="14.5" r=".9"/><circle cx="15.8" cy="18.1" r=".8"/><circle cx="22.6" cy="18.1" r=".8"/></g>' +
+        '</svg>');
   }
 
   // Seasonal title lockup above the main heading (home hero + menu banner)
   const title = document.querySelector('.hero-inner h1, .menu-banner h1');
   if (title) {
+    const label = newYear
+      ? '<span class="i18n-plain">Bonne Année</span> ' + (now.getFullYear() + 1)
+      : '<span class="i18n-plain">Saison des Fêtes</span> ' + now.getFullYear();
     title.insertAdjacentHTML('beforebegin',
       '<div class="xmas-season"><span class="xmas-season-line" aria-hidden="true"></span>' + STAR +
-      '<span class="xmas-season-text"><span class="i18n-plain">Saison des Fêtes</span> ' + now.getFullYear() + '</span>' +
+      '<span class="xmas-season-text">' + label + '</span>' +
       STAR + '<span class="xmas-season-line" aria-hidden="true"></span></div>');
   }
 
-  // Soft golden bokeh + fine falling snow, kept inside the hero / menu banner
-  const stage = document.querySelector('.hero, .menu-banner');
-  if (stage) {
-    const ambient = document.createElement('div');
-    ambient.className = 'xmas-ambient';
-    ambient.setAttribute('aria-hidden', 'true');
-    const rand = (min, max) => Math.random() * (max - min) + min;
-    let html = '';
-    for (let i = 0; i < 14; i++) {
-      html += `<span class="xmas-bokeh" style="left:${rand(0, 100).toFixed(1)}%;top:${rand(5, 90).toFixed(1)}%;` +
-        `width:${rand(8, 26).toFixed(0)}px;animation-duration:${rand(6, 12).toFixed(1)}s;animation-delay:${(-rand(0, 12)).toFixed(1)}s"></span>`;
-    }
-    if (!reduceMotion) {
-      const flakes = window.innerWidth < 700 ? 50 : 100;
-      for (let i = 0; i < flakes; i++) {
-        const size = rand(2, 5).toFixed(1);
-        html += `<span class="xmas-flake" style="left:${rand(0, 100).toFixed(1)}%;width:${size}px;height:${size}px;` +
-          `opacity:${rand(0.35, 0.85).toFixed(2)};animation-duration:${rand(9, 18).toFixed(1)}s;animation-delay:${(-rand(0, 18)).toFixed(1)}s;--drift:${rand(-40, 40).toFixed(0)}px"></span>`;
-      }
-    }
-    ambient.innerHTML = html;
-    const overlay = stage.querySelector('.hero-overlay');
-    if (overlay) overlay.after(ambient); else stage.prepend(ambient);
-    const setHeight = () => ambient.style.setProperty('--fall', stage.offsetHeight + 20 + 'px');
-    setHeight();
-    window.addEventListener('resize', setHeight);
-  }
+  // Menu page: gold star ornament under every section title
+  document.querySelectorAll('.section-heading h2, .section-heading-sub h3').forEach((h) => {
+    h.insertAdjacentHTML('afterend',
+      '<div class="xmas-heading-ornament" aria-hidden="true"><span></span>' + STAR + '<span></span></div>');
+  });
 
   // Footer: gold ornament on the top edge + seasonal wishes
   const footer = document.querySelector('.site-footer');
@@ -209,12 +203,86 @@ const translations = {
     footer.insertAdjacentHTML('afterbegin', '<div class="xmas-footer-ornament" aria-hidden="true">' + STAR + '</div>');
     const bottom = footer.querySelector('.footer-bottom');
     if (bottom) {
+      const wish = newYear
+        ? 'Toute l’équipe Alex Braise vous souhaite une excellente nouvelle année'
+        : 'Toute l’équipe Alex Braise vous souhaite de joyeuses fêtes de fin d’année';
       bottom.insertAdjacentHTML('afterbegin',
-        '<p class="xmas-wishes">' + STAR +
-        '<span class="i18n-plain">Toute l’équipe Alex Braise vous souhaite de joyeuses fêtes de fin d’année</span>' +
-        STAR + '</p>');
+        '<p class="xmas-wishes">' + STAR + '<span class="i18n-plain">' + wish + '</span>' + STAR + '</p>');
     }
   }
+
+  // Soft golden bokeh + falling snow (Christmas) or gold confetti (New Year),
+  // kept inside the hero / menu banner
+  const stage = document.querySelector('.hero, .menu-banner');
+  if (!stage) return;
+  const ambient = document.createElement('div');
+  ambient.className = 'xmas-ambient';
+  ambient.setAttribute('aria-hidden', 'true');
+  let html = '';
+  for (let i = 0; i < 14; i++) {
+    html += `<span class="xmas-bokeh" style="left:${rand(0, 100).toFixed(1)}%;top:${rand(5, 90).toFixed(1)}%;` +
+      `width:${rand(8, 26).toFixed(0)}px;animation-duration:${rand(6, 12).toFixed(1)}s;animation-delay:${(-rand(0, 12)).toFixed(1)}s"></span>`;
+  }
+  if (!reduceMotion) {
+    const count = window.innerWidth < 700 ? 50 : 100;
+    for (let i = 0; i < count; i++) {
+      const common = `left:${rand(0, 100).toFixed(1)}%;animation-duration:${rand(9, 18).toFixed(1)}s;` +
+        `animation-delay:${(-rand(0, 18)).toFixed(1)}s;--drift:${rand(-40, 40).toFixed(0)}px;`;
+      if (newYear) {
+        const w = rand(4, 8);
+        const color = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+        html += `<span class="xmas-confetti" style="${common}width:${w.toFixed(1)}px;height:${(w * 0.45).toFixed(1)}px;` +
+          `background:${color};opacity:${rand(0.6, 0.95).toFixed(2)};--spin:${rand(360, 1080).toFixed(0)}deg"></span>`;
+      } else {
+        const size = rand(2, 5).toFixed(1);
+        html += `<span class="xmas-flake" style="${common}width:${size}px;height:${size}px;opacity:${rand(0.35, 0.85).toFixed(2)}"></span>`;
+      }
+    }
+  }
+  ambient.innerHTML = html;
+  const overlay = stage.querySelector('.hero-overlay');
+  if (overlay) overlay.after(ambient); else stage.prepend(ambient);
+  const setHeight = () => ambient.style.setProperty('--fall', stage.offsetHeight + 20 + 'px');
+  setHeight();
+  window.addEventListener('resize', setHeight);
+
+  // Tap / click anywhere on the hero to release a small burst of snow
+  // (or gold confetti for New Year) from that spot
+  if (!reduceMotion) {
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a, button, input, select, textarea, label')) return;
+      const box = stage.getBoundingClientRect();
+      const x = e.clientX - box.left;
+      const y = e.clientY - box.top;
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('span');
+        const angle = rand(0, Math.PI * 2);
+        const dist = rand(40, 110);
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist * 0.7;
+        if (newYear) {
+          const w = rand(5, 9);
+          p.className = 'xmas-burst xmas-burst-confetti';
+          p.style.width = w + 'px';
+          p.style.height = w * 0.45 + 'px';
+          p.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+        } else {
+          const s = rand(3, 6);
+          p.className = 'xmas-burst';
+          p.style.width = p.style.height = s + 'px';
+        }
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        ambient.appendChild(p);
+        p.animate([
+          { transform: 'translate(-50%, -50%) rotate(0deg)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rand(90, 360)}deg)`, opacity: 0.9, offset: 0.45 },
+          { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + rand(70, 140)}px)) rotate(${rand(360, 720)}deg)`, opacity: 0 },
+        ], { duration: rand(1100, 1700), easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove();
+      }
+    });
+  }
+
 })();
 
 let currentLang = 'fr';
