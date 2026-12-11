@@ -18,7 +18,8 @@
   if (navigator.webdriver) return;
 
   const file = location.pathname.split('/').pop().toLowerCase().replace('.html', '');
-  const page = file === 'menu' ? 'menu' : 'home';
+  // The VIP carte is a menu page too: count it with the menu, not the homepage
+  const page = file === 'menu' || file === 'vip' ? 'menu' : 'home';
   let ref = '';
   try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (err) {}
 
@@ -139,7 +140,186 @@ const translations = {
   'Bonne Année': 'Happy New Year',
   'Toute l’équipe Alex Braise vous souhaite une excellente nouvelle année': 'The whole Alex Braise team wishes you a wonderful New Year',
   'Toute l’équipe Alex Braise vous souhaite de joyeuses fêtes de fin d’année': 'The whole Alex Braise team wishes you happy holidays',
+
+  // Location choice popup (home page)
+  'Quel restaurant souhaitez-vous consulter ?': 'Which restaurant would you like to view?',
+  'Le menu et les prix varient selon l’adresse et l’espace choisis.': 'Menus and prices vary by location and space.',
+  'Face Lion Gate': 'Opposite Lion Gate',
+  'Derrière la Station Neptune': 'Behind Neptune Station',
+  'Expérience Premium': 'Premium Experience',
+  'Espace VIP': 'VIP Lounge',
+  'Bonamoussadi · Carte et tarifs exclusifs': 'Bonamoussadi · Exclusive menu & prices',
+
+  // Link to the VIP carte from the regular Bonamoussadi menu
+  'Espace VIP : carte et tarifs différents': 'VIP Lounge: different menu & prices',
+  'Voir la Carte VIP': 'View the VIP Menu',
+
+  // VIP carte (vip.html)
+  'Restaurant • Espace VIP': 'Restaurant • VIP Lounge',
+  'La Carte VIP': 'The VIP Menu',
+  'Le goût du feu, l’élégance du terroir.': 'The taste of fire, the elegance of local tradition.',
+  'Carte exclusive à l’Espace VIP': 'Exclusive to the VIP Lounge',
+  'Les plats et les prix de cette carte s’appliquent uniquement à l’Espace VIP de notre restaurant de Bonamoussadi. Ils diffèrent de ceux de notre menu classique.':
+    'The dishes and prices on this menu apply only to the VIP Lounge of our Bonamoussadi restaurant. They differ from those on our classic menu.',
+  'Voir le menu classique': 'View the classic menu',
+  'Fruits de Mer': 'Seafood',
+  'Grillades': 'Grills',
+  'Poulets': 'Chicken',
+  'Poissons': 'Fish',
+  'Accompagnements': 'Sides',
+  'Formules': 'Platters',
+  'Jus Naturels': 'Fresh Juices',
+  'Grillades & Spécialités du Terroir': 'Grills & Local Specialties',
+  'Nos Poulets': 'Our Chicken',
+  'Nos Poissons': 'Our Fish',
+  'Signatures & Restauration Express': 'Signatures & Quick Bites',
+  'Nos Accompagnements': 'Our Sides',
+  'Nos Formules Mix Grillade': 'Mixed Grill Platters',
+  'Nos Jus Naturels': 'Our Fresh Juices',
+  'Nos Milkshakes': 'Our Milkshakes',
+  'Entier ou demi, au choix': 'Whole or half, your choice',
+  'Prix unique : 7 000 FCFA': 'Single price: 7 000 FCFA',
+  'Prix unique : 2 500 FCFA': 'Single price: 2 500 FCFA',
+  // Menu and cart strings that had no English yet
+  'Livraison à partir de 1 000 FCFA selon votre localisation.': 'Delivery from 1 000 FCFA depending on your location.',
+  'Milkshakes & Boissons Glacées': 'Milkshakes & Iced Drinks',
+  'Milkshake Oreo': 'Oreo Milkshake',
+  'Milkshake Kinder': 'Kinder Milkshake',
+  'Milkshake Spéculoos': 'Speculoos Milkshake',
+  'Coca-Cola (bouteille)': 'Coca-Cola (bottle)',
+  'Fanta (bouteille)': 'Fanta (bottle)',
+  'Sprite (bouteille)': 'Sprite (bottle)',
+  'Grande Guinness': 'Large Guinness',
+  // Image descriptions and screen-reader labels (read aloud, not shown)
+  'Bar Braisé': 'Grilled Sea Bass',
+  'Carpe Braisé': 'Grilled Carp',
+  'Maquereau Braisé': 'Grilled Mackerel',
+  'Silure Braisé': 'Grilled Catfish',
+  'Sauté de Patte et Gésiers de Poulet': 'Sautéed Chicken Feet & Gizzards',
+  'Fanta canette': 'Fanta (can)',
+  'Sprite canette': 'Sprite (can)',
+  'Coca-Cola Bouteille': 'Coca-Cola (bottle)',
+  'Bouteille': 'Bottle',
+  'Malta Guinness (bouteille)': 'Malta Guinness (bottle)',
+  'Fanta Bouteille': 'Fanta (bottle)',
+  'Sprite Bouteille': 'Sprite (bottle)',
+  'Eau Minérale Petit Format': 'Mineral Water, small bottle',
+  'Eau Minérale Grand Format': 'Mineral Water, large bottle',
+  'Pinta Negra rouge': 'Pinta Negra red',
+  'Pinta Negra blanc': 'Pinta Negra white',
+  'Bois Royal blanc': 'Bois Royal white',
+  'The Singleton 12 ans': 'The Singleton 12 Year Old',
+  'Commander sur WhatsApp': 'Order on WhatsApp',
+  'Fermer': 'Close',
+  'Voir le panier': 'View cart',
+  'Raccourcis du menu': 'Menu shortcuts',
+  'Raccourcis de la carte VIP': 'VIP menu shortcuts',
+  'Rechercher dans le menu': 'Search the menu',
+  'Rechercher dans la carte VIP': 'Search the VIP menu',
+  'Rubriques de la carte des boissons': 'Drinks list sections',
+  'Réduire la quantité': 'Decrease quantity',
+  'Augmenter la quantité': 'Increase quantity',
+  'Retirer cet article': 'Remove this item',
+
+  // VIP cocktails
+  'Nos Cocktails': 'Our Cocktails',
+  'Avec ou sans alcool': 'With or without alcohol',
+  'Sans alcool : 4 000 FCFA': 'Alcohol-free: 4 000 FCFA',
+  'Cocktail Alex Braise': 'Alex Braise Cocktail',
+  'La création de la maison': 'Our house creation',
+  'Arc-en-Ciel': 'Rainbow',
+  // what each cocktail is made of (list given by the restaurant, 2026-12-10)
+  'Rhum blanc, menthe, citron vert, sucre, eau gazeuse': 'White rum, mint, lime, sugar, soda water',
+  'Vodka, Schnapps pêche, jus d’orange, cranberry': 'Vodka, peach schnapps, orange juice, cranberry',
+  'Rhum blanc, lait de coco, jus d’ananas': 'White rum, coconut milk, pineapple juice',
+  'Tequila, Triple Sec, citron vert': 'Tequila, Triple Sec, lime',
+  'Tequila, jus d’orange, grenadine': 'Tequila, orange juice, grenadine',
+  'Vodka, Curaçao Bleu, jus de citron, limonade': 'Vodka, Blue Curaçao, lemon juice, lemonade',
+  'Vodka, gin, rhum, tequila, Triple Sec, citron, cola': 'Vodka, gin, rum, tequila, Triple Sec, lemon, cola',
+  'Vodka, Triple Sec, jus de cranberry, citron vert': 'Vodka, Triple Sec, cranberry juice, lime',
+  'Rhum blanc, citron vert, sucre': 'White rum, lime, sugar',
+  'Rhum blanc, rhum ambré, Triple Sec, orgeat, citron vert': 'White rum, amber rum, Triple Sec, orgeat, lime',
+  'Whisky, sucre, Angostura': 'Whisky, sugar, Angostura bitters',
+  'Gin, Campari, Vermouth rouge': 'Gin, Campari, red vermouth',
+  'Whisky, citron, sucre, blanc d’œuf': 'Whisky, lemon, sugar, egg white',
+  'Rhum ambré, cola, citron vert': 'Amber rum, cola, lime',
+  'Vodka, jus de tomate, citron, Tabasco, sel de céleri': 'Vodka, tomato juice, lemon, Tabasco, celery salt',
+  // VIP drinks list (Carte des Boissons)
+  'Boissons': 'Drinks',
+  'Le Bar de l’Espace VIP': 'The VIP Lounge Bar',
+  'La Carte des Boissons': 'The Drinks List',
+  'Champagnes, vins, spiritueux, bières et softs, servis frais à l’Espace VIP.':
+    'Champagnes, wines, spirits, beers and soft drinks, served chilled in the VIP Lounge.',
+  'Champagnes': 'Champagnes',
+  'Vins': 'Wines',
+  'Whiskies': 'Whiskies',
+  'Spiritueux': 'Spirits',
+  'Bières': 'Beers',
+  'Softs': 'Soft Drinks',
+  'Nos Champagnes': 'Our Champagnes',
+  'Nos Vins': 'Our Wines',
+  'Rouges, blancs, mousseux et liquoreux': 'Red, white, sparkling and sweet',
+  'Rouge': 'Red',
+  'Blanc': 'White',
+  'Mousseux': 'Sparkling',
+  'Liquoreux': 'Sweet white',
+  'Whiskies & Cognac': 'Whiskies & Cognac',
+  'Chivas Regal 12 ans': 'Chivas Regal 12 Year Old',
+  'Chivas Regal 18 ans': 'Chivas Regal 18 Year Old',
+  'Glenfiddich 12 ans': 'Glenfiddich 12 Year Old',
+  'Glenfiddich 15 ans': 'Glenfiddich 15 Year Old',
+  'Prix sur demande': 'Price on request',
+  'Autres Spiritueux': 'Other Spirits',
+  'Martini Blanc': 'Martini Bianco',
+  'Martini Rouge': 'Martini Rosso',
+  'Nos Bières': 'Our Beers',
+  'Prix unique : 2 000 FCFA': 'Single price: 2 000 FCFA',
+  'Petite Guinness': 'Guinness (small)',
+  'Softs & Eau': 'Soft Drinks & Water',
+  'Selon la saison': 'Depending on the season',
+  'Ananas': 'Pineapple',
+  'Chaque accompagnement est proposé à 1 500 FCFA la portion.': 'Each side is 1 500 FCFA per portion.',
+  'Un assortiment gourmand de gambas, saucisses grillées, poulet braisé et accompagnements au choix.':
+    'A generous assortment of king prawns, grilled sausages, grilled chicken and sides of your choice.',
+  '4 pièces': '4 pieces',
+  '2 pièces': '2 pieces',
+  'Gambas Grillées': 'Grilled King Prawns',
+  'Saucisses Grillées': 'Grilled Sausages',
+  'Servies avec complément.': 'Served with a side.',
+  'Soya Braisé Fait Maison': 'Homemade Grilled Soya',
+  'Tranche de Gigot de Mouton Grillée aux Épices du Terroir': 'Grilled Leg of Mutton Slice with Local Spices',
+  'Viande Étouffée': 'Slow-Cooked Meat',
+  'Boyaux': 'Tripe',
+  'Poulet Braisé aux Épices du Terroir': 'Grilled Chicken with Local Spices',
+  'Étouffé de Poulet dans sa Mayonnaise': 'Slow-Cooked Chicken in Mayonnaise',
+  'Poulet DG Revisité aux Fines Herbes': 'Chicken DG Reimagined with Fine Herbs',
+  'Notre riz signature.': 'Our signature rice.',
+  'Shawarma Classique': 'Classic Shawarma',
+  'Burger Accompagné de Frites': 'Burger with Fries',
+  'Riz du Chef': 'Chef’s Rice',
+  'Frites de Pommes de Terre Cajun': 'Cajun Potato Fries',
+  'Rondelles de Plantain Frites': 'Fried Plantain Slices',
+  'Formule Single': 'Single Platter',
+  'Formule Double': 'Double Platter',
+  'Formule Family': 'Family Platter',
+  '2 gambas • 1 morceau de saucisse grillée • ½ poulet braisé • 1 accompagnement au choix':
+    '2 king prawns • 1 piece of grilled sausage • ½ grilled chicken • 1 side of your choice',
+  '4 gambas • 4 morceaux de saucisse grillée • ½ poulet braisé • 2 accompagnements au choix':
+    '4 king prawns • 4 pieces of grilled sausage • ½ grilled chicken • 2 sides of your choice',
+  '6 gambas • 6 morceaux de saucisse grillée • 1 poulet braisé entier • 3 accompagnements au choix':
+    '6 king prawns • 6 pieces of grilled sausage • 1 whole grilled chicken • 3 sides of your choice',
+  'Ananas-Passion': 'Pineapple-Passion Fruit',
+  'Bissap': 'Bissap (Hibiscus)',
+  'Yaourt': 'Yogurt',
+  'Une expérience de braise, de saveurs et de convivialité dans votre espace VIP.':
+    'An experience of fire, flavour and conviviality in your VIP lounge.',
+  'Commande Espace VIP · Bonamoussadi': 'VIP Lounge order · Bonamoussadi',
+  'Bonjour Alex Braise, je voudrais commander à l’Espace VIP (Bonamoussadi) :':
+    'Hello Alex Braise, I would like to order from the VIP Lounge (Bonamoussadi):',
 };
+
+// vip.html sets <body class="page-vip">: its own carte, cart and order message
+const isVipPage = document.body.classList.contains('page-vip');
 
 // December festive theme: switches itself on from Dec 1 to Dec 31 (visitor's
 // local date) and off again on Jan 1 — no code change needed either way.
@@ -292,7 +472,14 @@ const translations = {
 
 })();
 
+// The visitor's language choice is remembered from page to page (home, menu, VIP carte)
+const LANG_KEY = 'alexBraiseLang';
 let currentLang = 'fr';
+try {
+  if (localStorage.getItem(LANG_KEY) === 'en') currentLang = 'en';
+} catch (err) {
+  // Storage blocked (private mode): the page simply opens in French
+}
 
 const t = (frText) => (currentLang === 'en' ? (translations[frText] || frText) : frText);
 
@@ -315,12 +502,15 @@ const I18N_SELECTORS = [
   '.menu-card-body h3',
   '.menu-card-photo span',
   '.drink-paragraph',
+  '.menu-card-desc',
   '#cart-title',
   '#cart-empty',
   '#cart-clear',
   '.whatsapp-float span',
   '.btn-voir',
   '.btn-add-cart',
+  '.cart-delivery-note',
+  '.menu-banner-location',
 ].join(', ');
 
 // Announcement banner + visit tracking, both backed by the /api functions
@@ -368,6 +558,27 @@ const fetchLiveBanner = async () => {
 const applyLanguage = () => {
   document.documentElement.lang = currentLang;
 
+  // Image descriptions: "Poulet Yassa (Demi)" and "Poulet Yassa Demi" become "Chicken Yassa (Half)",
+  // "Cocktail Mojito" becomes "Mojito cocktail"; brand names stay as they are
+  const translateAlt = (fr) => {
+    if (currentLang !== 'en' || translations[fr]) return t(fr);
+    const size = fr.match(/^(.+?) \(?(Entier|Demi)\)?$/);
+    if (size) return `${t(size[1])} (${t(size[2])})`;
+    const cocktail = fr.match(/^Cocktail (.+)$/);
+    if (cocktail) return `${t(cocktail[1])} cocktail`;
+    return fr;
+  };
+  document.querySelectorAll('img[alt]:not([alt=""])').forEach((img) => {
+    if (!img.dataset.altFr) img.dataset.altFr = img.getAttribute('alt');
+    img.alt = translateAlt(img.dataset.altFr);
+  });
+
+  // Labels read by screen readers on icon buttons, search fields and menus
+  document.querySelectorAll('[aria-label]').forEach((el) => {
+    if (!el.dataset.ariaFr) el.dataset.ariaFr = el.getAttribute('aria-label');
+    el.setAttribute('aria-label', t(el.dataset.ariaFr));
+  });
+
   document.querySelectorAll(I18N_SELECTORS).forEach((el) => {
     if (!el.dataset.fr) el.dataset.fr = el.textContent.trim();
     el.textContent = t(el.dataset.fr);
@@ -388,6 +599,11 @@ const applyLanguage = () => {
 
 const toggleLanguage = () => {
   currentLang = currentLang === 'fr' ? 'en' : 'fr';
+  try {
+    localStorage.setItem(LANG_KEY, currentLang);
+  } catch (err) {
+    // Not remembered, but the switch still works on this page
+  }
   applyLanguage();
 };
 
@@ -422,8 +638,9 @@ if (locationModal && heroMenuBtn) {
 }
 
 // Menu.html: swap Poulet prices/names based on the chosen location (?loc=logpom)
+// (vip.html has its own fixed carte and location line, so it is left alone)
 const menuBanner = document.querySelector('.menu-banner');
-if (menuBanner) {
+if (menuBanner && !isVipPage) {
   const locationParam = new URLSearchParams(window.location.search).get('loc');
   const currentLocation = locationParam === 'logpom' ? 'logpom' : 'bonamoussadi';
   const locationLabels = {
@@ -437,6 +654,19 @@ if (menuBanner) {
     sub.className = 'menu-banner-location';
     sub.textContent = locationLabels[currentLocation];
     bannerH1.insertAdjacentElement('afterend', sub);
+
+    // Bonamoussadi also has a VIP lounge with its own carte: say so clearly
+    // and point to it, so guests there don't order from the wrong prices
+    if (currentLocation === 'bonamoussadi') {
+      const vipLink = document.createElement('a');
+      vipLink.className = 'menu-banner-vip-link';
+      vipLink.href = 'vip.html';
+      vipLink.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5l4.6 3.7L12 4l4.4 7.2L21 7.5l-1.8 10.2H4.8L3 7.5Zm2 12.5h14v1.6H5V20Z"/></svg>' +
+        '<span class="i18n-plain">Espace VIP : carte et tarifs différents</span>' +
+        '<span class="menu-banner-vip-cta"><span class="i18n-plain">Voir la Carte VIP</span> →</span>';
+      sub.insertAdjacentElement('afterend', vipLink);
+    }
   }
 
   if (currentLocation === 'logpom') {
@@ -582,6 +812,11 @@ if (menuSearchInput) {
       section.classList.toggle('is-hidden', !hasVisibleGrid);
     });
 
+    // Openers between sections (the VIP drinks list) only belong to the full menu, not to results
+    document.querySelectorAll('[data-search-hide]').forEach((el) => {
+      el.classList.toggle('is-hidden', query !== '');
+    });
+
     if (noResultsEl) noResultsEl.hidden = visibleCount !== 0;
   });
 }
@@ -596,7 +831,8 @@ if (menuModal) {
     voirBtn.textContent = 'Voir';
     body.appendChild(voirBtn);
 
-    const inBoissons = body.closest('#boissons');
+    // Drinks are shown but not ordered online (same rule on both menus)
+    const inBoissons = body.closest('#boissons, [data-no-cart]');
     if (!inBoissons) {
       const cartBtn = document.createElement('button');
       cartBtn.type = 'button';
@@ -617,12 +853,21 @@ if (menuModal) {
     const tag = card.querySelector('.menu-card-tag');
     const title = card.querySelector('h3');
     const price = card.querySelector('.menu-card-price');
-    const desc = card.querySelector('.drink-paragraph');
+    const desc = card.querySelector('.menu-card-desc:not(.vip-price-alt), .drink-paragraph');
+    const priceAlt = card.querySelector('.vip-price-alt');
 
     modalPhoto.innerHTML = photo ? photo.innerHTML : '';
+    // Packshots on white keep their white panel in the preview too
+    modalPhoto.classList.toggle('vip-photo-product', Boolean(photo && photo.classList.contains('vip-photo-product')));
     modalTag.textContent = tag ? tag.textContent : '';
     modalTitle.textContent = title ? title.textContent : '';
     modalPrice.textContent = price ? price.textContent : '';
+    if (priceAlt) {
+      const alt = document.createElement('span');
+      alt.className = 'menu-modal-price-alt';
+      alt.textContent = priceAlt.textContent;
+      modalPrice.appendChild(alt);
+    }
     modalDesc.textContent = desc ? desc.textContent : '';
 
     menuModal.classList.add('is-open');
@@ -659,9 +904,15 @@ if (menuModal) {
 // Shopping cart: add items, view/remove in a popup, order via WhatsApp
 const cartModal = document.getElementById('cart-modal');
 if (cartModal) {
-  const CART_KEY = 'alexbraise_cart';
+  // The VIP carte keeps its own cart, so VIP prices never get mixed with
+  // items from the regular menu (and vice versa)
+  const CART_KEY = isVipPage ? 'alexbraise_cart_vip' : 'alexbraise_cart';
+  // VIP lounge is at Bonamoussadi, so it uses the Bonamoussadi number
   const WHATSAPP_NUMBER =
     new URLSearchParams(window.location.search).get('loc') === 'logpom' ? '237655713544' : '237682122185';
+  const ORDER_GREETING = isVipPage
+    ? 'Bonjour Alex Braise, je voudrais commander à l’Espace VIP (Bonamoussadi) :'
+    : 'Bonjour Alex Braise, je voudrais commander :';
 
   const loadCart = () => {
     try {
@@ -732,7 +983,8 @@ if (cartModal) {
         decreaseBtn.className = 'qty-btn';
         decreaseBtn.dataset.qtyAction = 'decrease';
         decreaseBtn.dataset.qtyIndex = String(index);
-        decreaseBtn.setAttribute('aria-label', 'Réduire la quantité');
+        decreaseBtn.dataset.ariaFr = 'Réduire la quantité';
+        decreaseBtn.setAttribute('aria-label', t('Réduire la quantité'));
         decreaseBtn.textContent = '−';
 
         const qtyValue = document.createElement('span');
@@ -744,7 +996,8 @@ if (cartModal) {
         increaseBtn.className = 'qty-btn';
         increaseBtn.dataset.qtyAction = 'increase';
         increaseBtn.dataset.qtyIndex = String(index);
-        increaseBtn.setAttribute('aria-label', 'Augmenter la quantité');
+        increaseBtn.dataset.ariaFr = 'Augmenter la quantité';
+        increaseBtn.setAttribute('aria-label', t('Augmenter la quantité'));
         increaseBtn.textContent = '+';
 
         qtyEl.append(decreaseBtn, qtyValue, increaseBtn);
@@ -752,7 +1005,8 @@ if (cartModal) {
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
         removeBtn.className = 'cart-item-remove';
-        removeBtn.setAttribute('aria-label', 'Retirer cet article');
+        removeBtn.dataset.ariaFr = 'Retirer cet article';
+        removeBtn.setAttribute('aria-label', t('Retirer cet article'));
         removeBtn.dataset.removeIndex = String(index);
         removeBtn.innerHTML = '&times;';
 
@@ -764,7 +1018,7 @@ if (cartModal) {
     const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
     cartTotalEl.textContent = formatPrice(total);
 
-    const lines = [t('Bonjour Alex Braise, je voudrais commander :'), ''];
+    const lines = [t(ORDER_GREETING), ''];
     cart.forEach((item) => {
       lines.push(`- ${item.name} x${item.qty} : ${formatPrice(item.price * item.qty)}`);
     });
@@ -886,3 +1140,21 @@ document.querySelectorAll('.lang-toggle').forEach((btn) => {
 });
 applyLanguage();
 fetchLiveBanner();
+
+// VIP welcome screen (vip.html): it fades out by itself; a tap or any key skips it
+const vipWelcome = document.getElementById('vip-welcome');
+if (vipWelcome) {
+  const closeWelcome = () => vipWelcome.remove();
+  if (document.documentElement.classList.contains('vip-welcome-skip')) {
+    closeWelcome();
+  } else {
+    const skipWelcome = () => vipWelcome.classList.add('is-leaving');
+    vipWelcome.addEventListener('animationend', (e) => {
+      if (e.target === vipWelcome && /^vipWelcome(Out|Skip)$/.test(e.animationName)) closeWelcome();
+    });
+    vipWelcome.addEventListener('click', skipWelcome);
+    // the page behind does not scroll while the welcome screen is up
+    vipWelcome.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('keydown', skipWelcome, { once: true });
+  }
+}

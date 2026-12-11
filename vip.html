@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte VIP | Alex Braise – Espace VIP Bonamoussadi</title>
+<meta name="description" content="La Carte VIP d'Alex Braise, servie dans notre Espace VIP de Bonamoussadi (Face Lion Gate) : gambas grillées, poulets, poissons, formules mix grillade, jus naturels et milkshakes.">
+<link rel="canonical" href="https://alexbraise.com/vip.html">
+<link rel="icon" type="image/jpeg" sizes="1024x1024" href="images/vip/logo-vip.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<script>
+  // VIP welcome screen: shown when the carte is opened, not when coming back with the Back button
+  (function () {
+    var root = document.documentElement;
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'back_forward') root.classList.add('vip-welcome-skip');
+  })();
+</script>
+</head>
+<body class="page-vip">
+
+<!-- Welcome screen: fades out by itself after about 3 seconds (a tap skips it) -->
+<div class="vip-welcome" id="vip-welcome" aria-hidden="true">
+  <div class="vip-welcome-inner">
+    <span class="vip-welcome-logo"><img src="images/vip/logo-vip.jpg" alt=""></span>
+    <p class="vip-welcome-tagline">Feed The Body That Works The Money</p>
+    <span class="vip-welcome-rule"><span></span><i></i><span></span></span>
+    <p class="vip-welcome-title">Bienvenue</p>
+    <p class="vip-welcome-sub">Welcome</p>
+    <p class="vip-welcome-place">Espace VIP &middot; Bonamoussadi</p>
+  </div>
+  <span class="vip-welcome-progress"></span>
+</div>
+
+<header class="site-header" id="top">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <img src="images/vip/logo-vip.jpg" alt="Alex Braise logo" class="logo-img">
+      <span class="brand-text">
+        <span class="brand-name">Alex Braise</span>
+        <span class="brand-tagline">Feed The Body That Works The Money</span>
+      </span>
+    </a>
+
+    <div class="header-locations">
+      <a class="location-item" href="https://www.google.com/maps/search/?api=1&query=Bonamoussadi+Face+Lion+Gate" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 6.19 11.6 6.46 11.87a1.5 1.5 0 0 0 2.08 0C13.31 21.1 19.5 14.75 19.5 9.5 19.5 5.36 16.14 2 12 2Zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z"/></svg>
+        <span>Bonamoussadi, Face Lion Gate</span>
+      </a>
+      <a class="location-item" href="https://www.google.com/maps/search/?api=1&query=Logpom+Adem+Station+Neptune" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 6.19 11.6 6.46 11.87a1.5 1.5 0 0 0 2.08 0C13.31 21.1 19.5 14.75 19.5 9.5 19.5 5.36 16.14 2 12 2Zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z"/></svg>
+        <span>Logpom Adem, Derrière la Station Neptune</span>
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="lang-toggle" aria-label="Switch language">English</button>
+      <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="menu-banner vip-banner">
+    <div class="container">
+      <span class="vip-crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 7.5l4.6 3.7L12 4l4.4 7.2L21 7.5l-1.8 10.2H4.8L3 7.5Zm2 12.5h14v1.6H5V20Z"/></svg>
+      </span>
+      <span class="eyebrow">Restaurant • Espace VIP</span>
+      <h1>La Carte VIP</h1>
+      <p class="vip-tagline i18n-plain">Le goût du feu, l’élégance du terroir.</p>
+      <p class="vip-banner-location">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 6.19 11.6 6.46 11.87a1.5 1.5 0 0 0 2.08 0C13.31 21.1 19.5 14.75 19.5 9.5 19.5 5.36 16.14 2 12 2Zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z"/></svg>
+        <span class="i18n-plain">Bonamoussadi, Face Lion Gate</span>
+      </p>
+
+      <div class="menu-search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.32l5.39 5.39 1.41-1.42-5.39-5.38A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>
+        <input type="search" id="menu-search-input" placeholder="Rechercher un plat, une boisson..." aria-label="Rechercher dans la carte VIP">
+      </div>
+
+      <nav class="menu-shortcuts" aria-label="Raccourcis de la carte VIP">
+        <a href="#fruits-de-mer">Fruits de Mer</a>
+        <a href="#grillades">Grillades</a>
+        <a href="#poulets">Poulets</a>
+        <a href="#poissons">Poissons</a>
+        <a href="#signatures">Signatures</a>
+        <a href="#accompagnements">Accompagnements</a>
+        <a href="#formules">Formules</a>
+        <a href="#jus">Jus Naturels</a>
+        <a href="#milkshakes">Milkshakes</a>
+        <a href="#cocktails">Cocktails</a>
+        <a href="#champagnes">Champagnes</a>
+        <a href="#vins">Vins</a>
+        <a href="#whiskies">Whiskies</a>
+        <a href="#spiritueux">Spiritueux</a>
+        <a href="#bieres">Bières</a>
+        <a href="#softs">Softs</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="container">
+    <aside class="vip-notice" role="note">
+      <span class="vip-notice-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
+      </span>
+      <div class="vip-notice-body">
+        <p class="vip-notice-title i18n-plain">Carte exclusive à l’Espace VIP</p>
+        <p class="vip-notice-text i18n-plain">Les plats et les prix de cette carte s’appliquent uniquement à l’Espace VIP de notre restaurant de Bonamoussadi. Ils diffèrent de ceux de notre menu classique.</p>
+        <a class="vip-notice-link" href="Menu.html?loc=bonamoussadi">
+          <span class="i18n-plain">Voir le menu classique</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3 1.4-1.4Z"/></svg>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <p id="menu-no-results" class="menu-no-results" hidden>Aucun résultat trouvé. Essayez un autre mot-clé.</p>
+
+  <!-- Photos: to use the restaurant's own picture for a dish, change the src of its <img>
+       (e.g. src="images/vip/gambas-grillees.jpg" -> src="images/MA-PHOTO.jpg").
+       Files in images/vip/ are illustrative stock photos from Unsplash (Unsplash License:
+       free for commercial use, no attribution required), source pages:
+         gambas-grillees     https://unsplash.com/photos/Rm1Ca_g5Wck
+         saucisses-grillees  https://www.pexels.com/photo/two-sausages-and-fries-on-a-plate-27643041/ (Pexels License)
+         soya-braise         https://www.pexels.com/photo/close-up-of-grilled-beef-with-onions-and-fries-28902895/ (Pexels License)
+         gigot-mouton        https://unsplash.com/photos/7xL0wJDcDMs
+         viande-etouffee     https://unsplash.com/photos/xKSRpUH0VZo
+         poulet-braise       https://unsplash.com/photos/YMkX5NjURhk
+         crispy-chicken      https://unsplash.com/photos/xdcr4Z-KTcU
+         bar-braise          https://www.pexels.com/photo/grilled-whole-fish-with-vegetables-on-ceramic-platter-28446446/ (Pexels License)
+         sole                the restaurant's own photo (supplied 2026-12-08)
+         maquereau-braise    supplied by the restaurant 2026-12-08 (shows a "mes délices en cuisine" watermark)
+         soya-rice           https://unsplash.com/photos/UuBW0N-Lozc
+         shawarma-classique  https://unsplash.com/photos/TvcjBk5y0wU
+         burger-frites       https://unsplash.com/photos/60WT-38Mrwo
+         frites-cajun-epicees https://www.pexels.com/photo/close-up-of-seasoned-french-fries-in-box-35087936/ (Pexels License)
+         formule-single      supplied and edited by the restaurant (2026-12-10)
+         formule-double      supplied and edited by the restaurant (2026-12-10; shows a "TexasGrillz" watermark)
+         formule-family      supplied and edited by the restaurant (2026-12-10; shows a "@texasGrillz" watermark)
+         bissap              https://unsplash.com/photos/CyvVuIJ8YBI
+         yaourt              https://unsplash.com/photos/XnO8cEQ0hVw
+         milkshake-oreo      https://unsplash.com/photos/4FujjkcI40g
+         milkshake-kinder    https://unsplash.com/photos/uy9DJw9e_vs
+       The other dishes reuse the photos already shown on the regular menu (images/).
+       Drinks list: images/vip/boissons/<category>/ (champagnes, vins, whiskies, spiritueux,
+       bieres, softs, jus). Beers and softs not listed here reuse the packshots in images/.
+       Supplied by the owner (2026-12-07): champagnes/dubois-blanc, dubois-demi-sec, ruinart-blanc;
+         vins/henri-gaillard, chateau-haut-medoc, monsieur-de-bordeaux, moscato;
+         whiskies/jack-daniels; bieres/1664; softs/tonic-top (not shown since 2026-12-10:
+         the softs are now only water, Coca-Cola, Sprite and Schweppes).
+       Supplied by the owner (2026-12-08): whiskies/jack-daniels-honey (the 466x656 photo was made square
+         by continuing its plain background left and right; nothing of the bottle was cut).
+       softs/schweppes  "Tónica Schweppes" by Alarroca, CC BY-SA 4.0,
+         https://commons.wikimedia.org/wiki/File:T%C3%B3nica_Schweppes.jpg (unchanged)
+       Supplied by the owner (2026-12-10): softs/malta-guinness (the glass bottle; it replaced a Commons photo the same day).
+       Bottle packshots from the producer or a retailer:
+         champagnes/kraemer       https://tjwines.com/index.php?route=product%2Fproduct&product_id=935
+         vins/bois-royal-blanc    https://catalogue.udpse.com/E2J4WE (Union de Producteurs de Saint-Emilion)
+         vins/pinta-negra-rouge   https://www.portugalvineyards.com/en/wines/3219-pinta-negra-red-2017-5600209865230.html
+         vins/pinta-negra-blanc   https://www.portugalvineyards.com/en/lisboa/3218-pinta-negra-white-2023-5600209865148.html
+         vins/chateau-liversan    https://www.vinmonopolet.no/p/19074701
+         vins/chateau-du-haut-pick https://www.saq.com/fr/855775
+         whiskies/chivas-regal-12 https://www.saq.com/en/11405652
+         whiskies/hennessy-vs     https://www.systembolaget.se/produkt/sortiment/15601/ (product photo, put on a white 900 px square, 2026-12-10)
+         whiskies/hennessy-vsop   https://www.systembolaget.se/produkt/sprit/hennessy-5032101/ (product photo, put on a white 900 px square, 2026-12-10)
+         whiskies/chivas-regal-18 new bottle design (since Oct. 2024), the brand's official product photo from Chivas Brothers' product page
+           https://sites.salsify.com/dc7778e0-55ac-40fc-81e3-fc4f0826a27e/297104cc-18bd-45f1-9693-c77c3e951a9f/en-GB/product/22608040/18-Year-Old-Blended-Scotch-Whisky/
+           (put on a white 900 px square, 2026-12-10; replaced the old "Gold Signature" bottle from https://www.saq.com/en/582205)
+         whiskies/glenfiddich-12  https://www.saq.com/en/12385
+         whiskies/glenfiddich-15  https://www.saq.com/en/11027031
+         whiskies/singleton-12    https://www.saq.com/en/13415715
+         whiskies/jb-rare         https://www.saq.com/en/11459765
+         whiskies/grants          https://www.saq.com/en/11018679
+         spiritueux/martini-bianco https://www.auchan.fr/martini-bianco-aperitif-a-base-de-vin-14-4/pr-C1221338
+         spiritueux/martini-rosso https://www.saq.com/en/213470
+       Pexels License: whiskies/hennessy-vs https://www.pexels.com/photo/a-bottle-of-hennessy-13463111/ (replaced 2026-12-10 by a full-bottle product photo, see the retailer list above)
+                       spiritueux/absolut-vodka https://www.pexels.com/photo/absolut-vodka-is-a-bottle-of-vodka-17722186/
+                       cocktails/florinda https://www.pexels.com/photo/32951167/
+                       cocktails/arc-en-ciel https://www.pexels.com/photo/40915766/
+                       cocktails/mojito https://www.pexels.com/photo/11009215/
+                       cocktails/sex-on-the-beach https://www.pexels.com/photo/6542576/
+                       cocktails/pina-colada https://www.pexels.com/photo/33221989/
+                       cocktails/margarita https://www.pexels.com/photo/32912253/
+                       cocktails/tequila-sunrise https://www.pexels.com/photo/28893429/
+                       cocktails/blue-lagoon https://www.pexels.com/photo/8771967/
+                       cocktails/long-island https://www.pexels.com/photo/11009228/
+       Wikimedia Commons (free to use with credit; title, author, license, page), resized to 900 px wide:
+         cocktails/bloody-mary  "Bloody Mary at the Town Square - May 2024 - Sarah Stierch" by Missvain, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Bloody_Mary_at_the_Town_Square_-_May_2024_-_Sarah_Stierch.jpg
+         cocktails/cosmopolitan  "Cosmopolitan cocktail (52272444120)" by Melvin Loi from Macau, Macau, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Cosmopolitan_cocktail_(52272444120).jpg
+         cocktails/cuba-libre  "Cuba Libre" by Martin Belam (currybet), CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Cuba_Libre.jpg
+         cocktails/daiquiri  "Classic Daiquiri in Cocktail Glass" by Will Shenton, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Classic_Daiquiri_in_Cocktail_Glass.jpg
+         cocktails/mai-tai  "Mai Tai (16304400706)" by Johnny Silvercloud, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Mai_Tai_(16304400706).jpg
+         cocktails/negroni  "Negroni (cocktail)" by Sudhertzen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Negroni_(cocktail).jpg
+         cocktails/old-fashioned  "Whiskey Old Fashioned1" by Erich Wagner (www.eventografie.de), CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Whiskey_Old_Fashioned1.jpg
+         cocktails/whiskey-sour  "Whiskey sour" by Gingalain, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Whiskey_sour.jpg
+       Wikimedia Commons, bottles added 2026-12-10 (free to use with credit; title, author, license, page), resized to 900 px wide:
+         whiskies/johnnie-walker-gold  "Johnnie Walker Gold Label Reserve" by Iceman7840, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Johnnie_Walker_Gold_Label_Reserve.jpg
+         whiskies/johnnie-walker-green  "JW Greens" by Iceman7840, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:JW_Greens.jpg
+         whiskies/johnnie-walker-double-black  "JW Double Black" by Iceman7840, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:JW_Double_Black.jpg
+         whiskies/grand-marnier  "Grand marnier" by Simon A. Eugster, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Grand_marnier.jpg
+         whiskies/hennessy-xo  "Cognac Hennessy XO" by Dmitrij Rodionov, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Cognac_Hennessy_XO.jpg
+         whiskies/hennessy-vsop  replaced 2026-12-10 by a product photo of the bottle (Systembolaget, in the retailer list above)
+         whiskies/monkey-shoulder  "Monkey Shoulder Whisky" by DYVER, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Monkey_Shoulder_Whisky.jpg
+           (the new bottle launched in 2024; made square by continuing its plain background left and right, nothing of the bottle cut)
+       Unsplash License (page: https://unsplash.com/photos/<ID>):
+         champagnes/moet-chandon REDebTd7hWo, champagnes/veuve-clicquot -udSEMrXW6s,
+         whiskies/johnnie-walker-blue 7j9JpNLxtuA, whiskies/johnnie-walker-black YBlcnXfv9OM,
+         whiskies/johnnie-walker-red qO2m4HPfXLc, whiskies/monkey-shoulder WlBJvtmGXpw (old bottle; replaced 2026-12-10, see Commons bottles),
+         whiskies/ballantines cH0VhP8hjbw, spiritueux/belvedere uiJcHK6BPGE,
+         spiritueux/baileys yxIDhWQV5Ko, bieres/desperados 3mUeJhD1vjg, jus/ananas fNTZfDSFajs -->
+
+  <section class="menu-section" id="fruits-de-mer">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">01</span>
+        <h2>Fruits de Mer</h2>
+      </div>
+
+      <div class="menu-grid vip-grid-single">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/gambas-grillees.jpg" alt="Gambas Grillées" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">4 pièces</span>
+            <h3>Gambas Grillées</h3>
+            <p class="menu-card-price">10 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="grillades">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">02</span>
+        <h2>Grillades &amp; Spécialités du Terroir</h2>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/saucisses-grillees.jpg" alt="Saucisses Grillées" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">2 pièces</span>
+            <h3>Saucisses Grillées</h3>
+            <p class="menu-card-desc">Servies avec complément.</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/soya-braise.jpg" alt="Soya Braisé Fait Maison" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Soya Braisé Fait Maison</h3>
+            <p class="menu-card-price">3 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/gigot-mouton.jpg" alt="Tranche de Gigot de Mouton Grillée aux Épices du Terroir" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Tranche de Gigot de Mouton Grillée aux Épices du Terroir</h3>
+            <p class="menu-card-price">3 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/viande-etouffee.jpg" alt="Viande Étouffée" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Viande Étouffée</h3>
+            <p class="menu-card-price">4 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Boyaux de Mouton.png" alt="Boyaux" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Boyaux</h3>
+            <p class="menu-card-price">4 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="poulets">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">03</span>
+        <h2>Nos Poulets</h2>
+        <p class="section-sub">Entier ou demi, au choix</p>
+      </div>
+
+      <div class="menu-grid menu-grid-pairs">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/poulet-braise.jpg" alt="Poulet Braisé aux Épices du Terroir (Entier)" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Entier</span>
+            <h3>Poulet Braisé aux Épices du Terroir</h3>
+            <p class="menu-card-price">10 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Demi poulet braise.jpeg" alt="Poulet Braisé aux Épices du Terroir (Demi)" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Demi</span>
+            <h3>Poulet Braisé aux Épices du Terroir</h3>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Poulet mayo un.webp" alt="Étouffé de Poulet dans sa Mayonnaise (Entier)" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Entier</span>
+            <h3>Étouffé de Poulet dans sa Mayonnaise</h3>
+            <p class="menu-card-price">10 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Poulet mayo demi.jpg" alt="Étouffé de Poulet dans sa Mayonnaise (Demi)" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Demi</span>
+            <h3>Étouffé de Poulet dans sa Mayonnaise</h3>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Un poulet yassa.jfif" alt="Poulet Yassa (Entier)" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Entier</span>
+            <h3>Poulet Yassa</h3>
+            <p class="menu-card-price">10 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/poulet yassa demi.jfif" alt="Poulet Yassa (Demi)" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Demi</span>
+            <h3>Poulet Yassa</h3>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/crispy-chicken.jpg" alt="Crispy Chicken (Entier)" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Entier</span>
+            <h3>Crispy Chicken</h3>
+            <p class="menu-card-price">10 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/crispy-chicken.jpg" alt="Crispy Chicken (Demi)" loading="lazy" class="photo-zoom-lg"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Demi</span>
+            <h3>Crispy Chicken</h3>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Un poulet dg.jpg" alt="Poulet DG Revisité aux Fines Herbes (Entier)" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Entier</span>
+            <h3>Poulet DG Revisité aux Fines Herbes</h3>
+            <p class="menu-card-price">10 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Demi poulet dg.jfif" alt="Poulet DG Revisité aux Fines Herbes (Demi)" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Demi</span>
+            <h3>Poulet DG Revisité aux Fines Herbes</h3>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="poissons">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">04</span>
+        <h2>Nos Poissons</h2>
+        <p class="section-sub vip-price-note">Prix unique : 7 000 FCFA</p>
+      </div>
+
+      <div class="menu-grid menu-grid-pairs">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/bar-braise.jpg" alt="Bar" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Bar</h3>
+            <p class="menu-card-price">7 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Carpe braise.jfif" alt="Carpe" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Carpe</h3>
+            <p class="menu-card-price">7 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/sole.jpg" alt="Sole" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Sole</h3>
+            <p class="menu-card-price">7 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/maquereau-braise.jpg" alt="Maquereau" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Maquereau</h3>
+            <p class="menu-card-price">7 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="signatures">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">05</span>
+        <h2>Signatures &amp; Restauration Express</h2>
+      </div>
+
+      <div class="menu-grid vip-grid-4">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/soya-rice.jpg" alt="Soya Rice" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Signature</span>
+            <h3>Soya Rice</h3>
+            <p class="menu-card-desc">Notre riz signature.</p>
+            <p class="menu-card-price">4 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/shawarma-classique.jpg" alt="Shawarma Classique" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Shawarma Classique</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Shawarma au fromage.png" alt="Shawarma au Fromage" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Shawarma au Fromage</h3>
+            <p class="menu-card-price">3 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/burger-frites.jpg" alt="Burger Accompagné de Frites" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Burger Accompagné de Frites</h3>
+            <p class="menu-card-price">4 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="accompagnements">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">06</span>
+        <h2>Nos Accompagnements</h2>
+        <p class="section-sub">Chaque accompagnement est proposé à 1 500 FCFA la portion.</p>
+      </div>
+
+      <div class="menu-grid vip-grid-3">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Fried rice.jfif" alt="Riz du Chef" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Riz du Chef</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/frites-cajun-epicees.jpg" alt="Frites de Pommes de Terre Cajun" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Frites de Pommes de Terre Cajun</h3>
+            <p class="menu-card-price">1 500 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/fried-plantain.webp" alt="Rondelles de Plantain Frites" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Rondelles de Plantain Frites</h3>
+            <p class="menu-card-price">1 500 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="formules">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">07</span>
+        <h2>Nos Formules Mix Grillade</h2>
+        <p class="section-sub">Un assortiment gourmand de gambas, saucisses grillées, poulet braisé et accompagnements au choix.</p>
+      </div>
+
+      <div class="menu-grid vip-grid-formulas">
+        <article class="menu-card vip-formula">
+          <div class="menu-card-photo"><img src="images/vip/formule-single.jpg" alt="Formule Single" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Formule Single</h3>
+            <p class="menu-card-price">10 000 FCFA</p>
+            <p class="menu-card-desc">2 gambas • 1 morceau de saucisse grillée • ½&nbsp;poulet braisé • 1 accompagnement au choix</p>
+          </div>
+        </article>
+
+        <article class="menu-card vip-formula">
+          <div class="menu-card-photo"><img src="images/vip/formule-double.jpg" alt="Formule Double" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Formule Double</h3>
+            <p class="menu-card-price">20 000 FCFA</p>
+            <p class="menu-card-desc">4 gambas • 4 morceaux de saucisse grillée • ½&nbsp;poulet braisé • 2 accompagnements au choix</p>
+          </div>
+        </article>
+
+        <article class="menu-card vip-formula">
+          <div class="menu-card-photo"><img src="images/vip/formule-family.jpg" alt="Formule Family" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Formule Family</h3>
+            <p class="menu-card-price">30 000 FCFA</p>
+            <p class="menu-card-desc">6 gambas • 6 morceaux de saucisse grillée • 1 poulet braisé entier • 3 accompagnements au choix</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="jus" data-no-cart>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">08</span>
+        <h2>Nos Jus Naturels</h2>
+        <p class="section-sub">Selon la saison</p>
+        <p class="section-sub vip-price-note">Prix unique : 2 500 FCFA</p>
+      </div>
+
+      <div class="menu-grid menu-grid-drinks vip-grid-5">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/jus/ananas.jpg" alt="Ananas" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Ananas</h3>
+            <p class="menu-card-price">2 500 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Ananas passion.jfif" alt="Ananas-Passion" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Ananas-Passion</h3>
+            <p class="menu-card-price">2 500 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/Sirop de Menthe.jfif" alt="Menthe au Lait" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Menthe au Lait</h3>
+            <p class="menu-card-price">2 500 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/bissap.jpg" alt="Bissap" loading="lazy" class="photo-pos-bottom"></div>
+          <div class="menu-card-body">
+            <h3>Bissap</h3>
+            <p class="menu-card-price">2 500 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/yaourt.jpg" alt="Yaourt" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Yaourt</h3>
+            <p class="menu-card-price">2 500 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="milkshakes" data-no-cart>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">09</span>
+        <h2>Nos Milkshakes</h2>
+      </div>
+
+      <div class="menu-grid menu-grid-drinks vip-grid-duo">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/milkshake-oreo.jpg" alt="Milkshake Oreo" loading="lazy" class="photo-pos-top"></div>
+          <div class="menu-card-body">
+            <h3>Milkshake Oreo</h3>
+            <p class="menu-card-price">4 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/milkshake-kinder.jpg" alt="Milkshake Kinder" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Milkshake Kinder</h3>
+            <p class="menu-card-price">4 500 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+    <section class="menu-section" id="cocktails" data-no-cart>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">10</span>
+        <h2>Nos Cocktails</h2>
+        <p class="section-sub">Avec ou sans alcool</p>
+      </div>
+
+      <div class="menu-grid vip-grid-single vip-cocktail-signature">
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-soon"><span class="vip-soon-cocktail">Photo à venir</span></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Signature</span>
+            <h3>Cocktail Alex Braise</h3>
+            <p class="menu-card-desc">La création de la maison</p>
+            <p class="menu-card-price">7 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-grid menu-grid-drinks vip-grid-3 vip-grid-cocktails">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/florinda.jpg" alt="Cocktail Florinda" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Florinda</h3>
+            <p class="menu-card-price">5 000 FCFA</p>
+            <p class="menu-card-desc vip-price-alt">Sans alcool&nbsp;: 4&nbsp;000&nbsp;FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/arc-en-ciel.jpg" alt="Cocktail Arc-en-Ciel" loading="lazy" style="object-position: 50% 20%"></div>
+          <div class="menu-card-body">
+            <h3>Arc-en-Ciel</h3>
+            <p class="menu-card-price">5 000 FCFA</p>
+            <p class="menu-card-desc vip-price-alt">Sans alcool&nbsp;: 4&nbsp;000&nbsp;FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/mojito.jpg" alt="Cocktail Mojito" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Mojito</h3>
+            <p class="menu-card-desc">Rhum blanc, menthe, citron vert, sucre, eau gazeuse</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+            <p class="menu-card-desc vip-price-alt">Sans alcool&nbsp;: 4&nbsp;000&nbsp;FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/sex-on-the-beach.jpg" alt="Cocktail Sex on the Beach" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Sex on the Beach</h3>
+            <p class="menu-card-desc">Vodka, Schnapps pêche, jus d’orange, cranberry</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+            <p class="menu-card-desc vip-price-alt">Sans alcool&nbsp;: 4&nbsp;000&nbsp;FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/pina-colada.jpg" alt="Cocktail Piña Colada" loading="lazy" style="object-position: 50% 30%"></div>
+          <div class="menu-card-body">
+            <h3>Piña Colada</h3>
+            <p class="menu-card-desc">Rhum blanc, lait de coco, jus d’ananas</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+            <p class="menu-card-desc vip-price-alt">Sans alcool&nbsp;: 4&nbsp;000&nbsp;FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/margarita.jpg" alt="Cocktail Margarita" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Margarita</h3>
+            <p class="menu-card-desc">Tequila, Triple Sec, citron vert</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+            <p class="menu-card-desc vip-price-alt">Sans alcool&nbsp;: 4&nbsp;000&nbsp;FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/tequila-sunrise.jpg" alt="Cocktail Tequila Sunrise" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Tequila Sunrise</h3>
+            <p class="menu-card-desc">Tequila, jus d’orange, grenadine</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/cosmopolitan.jpg" alt="Cocktail Cosmopolitan" loading="lazy" style="object-position: 50% 12%"></div>
+          <div class="menu-card-body">
+            <h3>Cosmopolitan</h3>
+            <p class="menu-card-desc">Vodka, Triple Sec, jus de cranberry, citron vert</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/daiquiri.jpg" alt="Cocktail Daiquiri" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Daiquiri</h3>
+            <p class="menu-card-desc">Rhum blanc, citron vert, sucre</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/mai-tai.jpg" alt="Cocktail Mai Tai" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Mai Tai</h3>
+            <p class="menu-card-desc">Rhum blanc, rhum ambré, Triple Sec, orgeat, citron vert</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/old-fashioned.jpg" alt="Cocktail Old Fashioned" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Old Fashioned</h3>
+            <p class="menu-card-desc">Whisky, sucre, Angostura</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/negroni.jpg" alt="Cocktail Negroni" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Negroni</h3>
+            <p class="menu-card-desc">Gin, Campari, Vermouth rouge</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/whiskey-sour.jpg" alt="Cocktail Whiskey Sour" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Whiskey Sour</h3>
+            <p class="menu-card-desc">Whisky, citron, sucre, blanc d’œuf</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/cuba-libre.jpg" alt="Cocktail Cuba Libre" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Cuba Libre</h3>
+            <p class="menu-card-desc">Rhum ambré, cola, citron vert</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/bloody-mary.jpg" alt="Cocktail Bloody Mary" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Bloody Mary</h3>
+            <p class="menu-card-desc">Vodka, jus de tomate, citron, Tabasco, sel de céleri</p>
+            <p class="menu-card-price">5 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/blue-lagoon.jpg" alt="Cocktail Blue Lagoon" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Blue Lagoon</h3>
+            <p class="menu-card-desc">Vodka, Curaçao Bleu, jus de citron, limonade</p>
+            <p class="menu-card-price">6 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/cocktails/long-island.jpg" alt="Cocktail Long Island" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Long Island</h3>
+            <p class="menu-card-desc">Vodka, gin, rhum, tequila, Triple Sec, citron, cola</p>
+            <p class="menu-card-price">6 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<section class="vip-drinks-intro" id="boissons" data-search-hide>
+    <div class="container">
+      <div class="vip-closing-rule" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M7 2h10l-.6 6.2A4.4 4.4 0 0 1 13 12.1V19h3v2H8v-2h3v-6.9a4.4 4.4 0 0 1-3.4-3.9L7 2Zm2.2 2 .3 3h5l.3-3H9.2Z"/></svg>
+        <span></span>
+      </div>
+      <span class="eyebrow i18n-plain">Le Bar de l’Espace VIP</span>
+      <h2 class="vip-drinks-title i18n-plain">La Carte des Boissons</h2>
+      <p class="vip-drinks-lead i18n-plain">Champagnes, vins, spiritueux, bières et softs, servis frais à l’Espace VIP.</p>
+      <nav class="menu-shortcuts vip-drinks-shortcuts" aria-label="Rubriques de la carte des boissons">
+        <a href="#champagnes">Champagnes</a>
+        <a href="#vins">Vins</a>
+        <a href="#whiskies">Whiskies</a>
+        <a href="#spiritueux">Spiritueux</a>
+        <a href="#bieres">Bières</a>
+        <a href="#softs">Softs</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="menu-section" id="champagnes" data-no-cart>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">11</span>
+        <h2>Nos Champagnes</h2>
+      </div>
+
+      <div class="menu-grid vip-grid-bottles vip-grid-3">
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/champagnes/ruinart-blanc.jpg" alt="Ruinart Blanc" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Ruinart Blanc</h3>
+            <p class="menu-card-price">100 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/champagnes/veuve-clicquot.jpg" alt="Veuve Clicquot Brut" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Veuve Clicquot Brut</h3>
+            <p class="menu-card-price">70 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/champagnes/moet-chandon.jpg" alt="Moët &amp; Chandon" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Moët &amp; Chandon</h3>
+            <p class="menu-card-price">60 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/champagnes/dubois-blanc.jpg" alt="Dubois Blanc" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Dubois Blanc</h3>
+            <p class="menu-card-price">50 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/champagnes/dubois-demi-sec.jpg" alt="Dubois Demi-Sec" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Dubois Demi-Sec</h3>
+            <p class="menu-card-price">50 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/champagnes/kraemer.jpg" alt="Kraemer Brut, Blanc de Blancs" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Kraemer</h3>
+            <p class="menu-card-price">25 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="vins" data-no-cart>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">12</span>
+        <h2>Nos Vins</h2>
+        <p class="section-sub">Rouges, blancs, mousseux et liquoreux</p>
+      </div>
+
+      <div class="menu-grid vip-grid-bottles vip-grid-3">
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/vins/chateau-du-haut-pick.jpg" alt="Château du Haut Pick, Sauternes" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Liquoreux</span>
+            <h3>Château du Haut Pick</h3>
+            <p class="menu-card-price">30 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/vins/chateau-haut-medoc.jpg" alt="Château Haut-Médoc" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Rouge</span>
+            <h3>Château Haut-Médoc</h3>
+            <p class="menu-card-price">25 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/vins/monsieur-de-bordeaux.jpg" alt="Monsieur de Bordeaux" loading="lazy" class="photo-contain photo-whiten"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Mousseux</span>
+            <h3>Monsieur de Bordeaux</h3>
+            <p class="menu-card-price">25 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/vins/henri-gaillard.jpg" alt="Henri Gaillard" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Rouge</span>
+            <h3>Henri Gaillard</h3>
+            <p class="menu-card-price">20 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/vins/chateau-liversan.jpg" alt="Château Liversan" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Rouge</span>
+            <h3>Château Liversan</h3>
+            <p class="menu-card-price">20 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/vins/moscato.jpg" alt="Moscato" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Mousseux</span>
+            <h3>Moscato</h3>
+            <p class="menu-card-price">20 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/vins/pinta-negra-rouge.jpg" alt="Pinta Negra rouge" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Rouge</span>
+            <h3>Pinta Negra</h3>
+            <p class="menu-card-price">15 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/vins/pinta-negra-blanc.jpg" alt="Pinta Negra blanc" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Blanc</span>
+            <h3>Pinta Negra</h3>
+            <p class="menu-card-price">15 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/vins/bois-royal-blanc.jpg" alt="Bois Royal blanc" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Blanc</span>
+            <h3>Bois Royal</h3>
+            <p class="menu-card-price">12 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="whiskies" data-no-cart>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">13</span>
+        <h2>Whiskies &amp; Cognac</h2>
+      </div>
+
+      <div class="menu-grid vip-grid-bottles vip-grid-4">
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/whiskies/chivas-regal-18.jpg" alt="Chivas Regal 18 ans" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Chivas Regal 18 ans</h3>
+            <p class="menu-card-price">60 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/whiskies/glenfiddich-15.jpg" alt="Glenfiddich 15 ans" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Glenfiddich 15 ans</h3>
+            <p class="menu-card-price">60 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/whiskies/hennessy-vs.jpg" alt="Hennessy V.S" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Cognac</span>
+            <h3>Hennessy</h3>
+            <p class="menu-card-price">50 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/johnnie-walker-black.jpg" alt="Johnnie Walker Black Label" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Johnnie Walker Black Label</h3>
+            <p class="menu-card-price">50 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/monkey-shoulder.jpg" alt="Monkey Shoulder" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Monkey Shoulder</h3>
+            <p class="menu-card-price">45 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/whiskies/glenfiddich-12.jpg" alt="Glenfiddich 12 ans" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Glenfiddich 12 ans</h3>
+            <p class="menu-card-price">45 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/jack-daniels-honey.jpg" alt="Jack Daniel's Tennessee Honey" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Jack Daniel's Honey</h3>
+            <p class="menu-card-price">45 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/whiskies/singleton-12.jpg" alt="The Singleton 12 ans" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Singleton</h3>
+            <p class="menu-card-price">40 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/jack-daniels.jpg" alt="Jack Daniel's" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Jack Daniel's</h3>
+            <p class="menu-card-price">35 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/whiskies/chivas-regal-12.jpg" alt="Chivas Regal 12 ans" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Chivas Regal 12 ans</h3>
+            <p class="menu-card-price">30 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/johnnie-walker-blue.jpg" alt="Johnnie Walker Blue Label" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Johnnie Walker Blue Label</h3>
+            <p class="menu-card-price">30 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/johnnie-walker-red.jpg" alt="Johnnie Walker Red Label" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Johnnie Walker Red Label</h3>
+            <p class="menu-card-price">25 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/whiskies/grants.jpg" alt="Grant's Triple Wood" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Grant's</h3>
+            <p class="menu-card-price">25 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/whiskies/jb-rare.jpg" alt="J&amp;B Rare" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>J&amp;B</h3>
+            <p class="menu-card-price">20 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/ballantines.jpg" alt="Ballantine's" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Ballantine's</h3>
+            <p class="menu-card-price">20 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/johnnie-walker-gold.jpg" alt="Johnnie Walker Gold Label Reserve" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Johnnie Walker Gold Label Reserve</h3>
+            <p class="menu-card-price vip-price-ask i18n-plain">Prix sur demande</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/johnnie-walker-green.jpg" alt="Johnnie Walker Green Label" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Johnnie Walker Green Label</h3>
+            <p class="menu-card-price vip-price-ask i18n-plain">Prix sur demande</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/johnnie-walker-double-black.jpg" alt="Johnnie Walker Double Black" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Johnnie Walker Double Black</h3>
+            <p class="menu-card-price vip-price-ask i18n-plain">Prix sur demande</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/grand-marnier.jpg" alt="Grand Marnier" loading="lazy" style="object-position: 35% 50%"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Liqueur</span>
+            <h3>Grand Marnier</h3>
+            <p class="menu-card-price vip-price-ask i18n-plain">Prix sur demande</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/whiskies/hennessy-xo.jpg" alt="Hennessy XO" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Cognac</span>
+            <h3>Hennessy XO</h3>
+            <p class="menu-card-price vip-price-ask i18n-plain">Prix sur demande</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/whiskies/hennessy-vsop.jpg" alt="Hennessy VSOP" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Cognac</span>
+            <h3>Hennessy VSOP</h3>
+            <p class="menu-card-price vip-price-ask i18n-plain">Prix sur demande</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="spiritueux" data-no-cart>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">14</span>
+        <h2>Autres Spiritueux</h2>
+      </div>
+
+      <div class="menu-grid vip-grid-bottles vip-grid-3">
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/spiritueux/belvedere.jpg" alt="Belvedere" loading="lazy"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Vodka</span>
+            <h3>Belvedere</h3>
+            <p class="menu-card-price">45 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/spiritueux/absolut-vodka.jpg" alt="Absolut Vodka" loading="lazy" style="object-position: 50% 12%"></div>
+          <div class="menu-card-body">
+            <h3>Absolut Vodka</h3>
+            <p class="menu-card-price">25 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/spiritueux/baileys.jpg" alt="Baileys" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Baileys</h3>
+            <p class="menu-card-price">25 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/spiritueux/martini-bianco.jpg" alt="Martini Bianco" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Martini Blanc</h3>
+            <p class="menu-card-price">20 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/spiritueux/martini-rosso.jpg" alt="Martini Rosso" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Martini Rouge</h3>
+            <p class="menu-card-price">20 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="bieres" data-no-cart>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">15</span>
+        <h2>Nos Bières</h2>
+        <p class="section-sub vip-price-note">Prix unique : 2 000 FCFA</p>
+      </div>
+
+      <div class="menu-grid vip-grid-bottles vip-grid-3">
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/Heineken.png.jfif" alt="Heineken" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Heineken</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/Bavaria.png" alt="Bavaria" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Bavaria</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/bieres/1664.jpg" alt="1664" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>1664</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/guiness.png" alt="Petite Guinness" loading="lazy" class="photo-contain photo-whiten"></div>
+          <div class="menu-card-body">
+            <h3>Petite Guinness</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo"><img src="images/vip/boissons/bieres/desperados.jpg" alt="Desperados" loading="lazy"></div>
+          <div class="menu-card-body">
+            <h3>Desperados</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/Ice.png" alt="Ice" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Ice</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/skroll.png" alt="Skøll" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Bouteille</span>
+            <h3>Skøll</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="softs" data-no-cart>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-alt">16</span>
+        <h2>Softs &amp; Eau</h2>
+      </div>
+
+      <div class="menu-grid vip-grid-bottles vip-grid-4">
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/Supermont.png" alt="Eau Minérale" loading="lazy" class="photo-contain photo-whiten"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">1 L</span>
+            <h3>Eau Minérale</h3>
+            <p class="menu-card-price">1 000 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/Coca Cola.jfif" alt="Coca-Cola" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Coca-Cola</h3>
+            <p class="menu-card-price">1 500 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/sprite.png" alt="Sprite" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Sprite</h3>
+            <p class="menu-card-price">1 500 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/softs/schweppes.jpg" alt="Schweppes" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <h3>Schweppes</h3>
+            <p class="menu-card-price">1 500 FCFA</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-photo vip-photo-product"><img src="images/vip/boissons/softs/malta-guinness.jpg" alt="Malta Guinness (bouteille)" loading="lazy" class="photo-contain"></div>
+          <div class="menu-card-body">
+            <span class="menu-card-tag">Bouteille</span>
+            <h3>Malta Guinness</h3>
+            <p class="menu-card-price">2 000 FCFA</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="vip-closing">
+    <div class="container">
+      <div class="vip-closing-rule" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24"><path d="M3 7.5l4.6 3.7L12 4l4.4 7.2L21 7.5l-1.8 10.2H4.8L3 7.5Zm2 12.5h14v1.6H5V20Z"/></svg>
+        <span></span>
+      </div>
+      <p class="vip-closing-name">Alex Braise – Bonamoussadi</p>
+      <p class="vip-closing-text i18n-plain">Une expérience de braise, de saveurs et de convivialité dans votre espace VIP.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="images/vip/logo-vip.jpg" alt="Alex Braise logo" class="footer-logo">
+      <p class="footer-tagline">Feed The Body That Works The Money</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a class="footer-link" href="https://wa.me/237682122185" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 2.67C8.6 2.67 2.57 8.7 2.57 16.12c0 2.55.71 4.94 1.94 6.98L2 29.33l6.42-2.46a13.4 13.4 0 0 0 7.6 2.36h.01c7.42 0 13.45-6.03 13.45-13.45S23.44 2.67 16.02 2.67Zm0 24.4h-.01a11.13 11.13 0 0 1-5.68-1.56l-.41-.24-4.05 1.55 1.57-3.98-.27-.42a11.13 11.13 0 0 1-1.7-5.9c0-6.17 5.03-11.2 11.2-11.2 2.99 0 5.8 1.16 7.92 3.28a11.12 11.12 0 0 1 3.27 7.92c0 6.18-5.03 11.2-11.2 11.2Zm6.13-8.39c-.34-.17-1.99-.98-2.3-1.1-.31-.11-.53-.17-.76.17-.22.34-.87 1.1-1.07 1.32-.2.23-.39.26-.73.09-.34-.17-1.43-.53-2.72-1.68-1-.9-1.68-2-1.88-2.34-.2-.34-.02-.52.15-.69.15-.15.34-.4.51-.6.17-.2.22-.34.34-.57.11-.23.06-.43-.03-.6-.09-.17-.76-1.85-1.05-2.53-.27-.66-.55-.57-.76-.58l-.65-.01c-.23 0-.6.09-.91.43-.31.34-1.19 1.17-1.19 2.84 0 1.67 1.22 3.29 1.39 3.52.17.23 2.4 3.68 5.83 5.15.81.35 1.45.56 1.94.71.82.26 1.56.22 2.15.14.66-.1 1.99-.81 2.27-1.6.28-.79.28-1.46.2-1.6-.08-.14-.31-.23-.65-.4Z"/></svg>
+        <span>+237 682 122 185</span>
+      </a>
+      <a class="footer-link" href="mailto:Alexbraise@gmail.com">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Zm2.2.5 6.8 5.1L18.8 6H5.2Zm13.8 1.4-6.53 4.9a1 1 0 0 1-1.2 0L4.99 7.4V18h14.01V7.4Z"/></svg>
+        <span>Alexbraise@gmail.com</span>
+      </a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Nos Adresses</h3>
+      <p class="footer-address">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 6.19 11.6 6.46 11.87a1.5 1.5 0 0 0 2.08 0C13.31 21.1 19.5 14.75 19.5 9.5 19.5 5.36 16.14 2 12 2Zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z"/></svg>
+        <span>Bonamoussadi, Face Lion Gate</span>
+      </p>
+      <p class="footer-address">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 6.19 11.6 6.46 11.87a1.5 1.5 0 0 0 2.08 0C13.31 21.1 19.5 14.75 19.5 9.5 19.5 5.36 16.14 2 12 2Zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z"/></svg>
+        <span>Logpom Adem, Derrière la Station Neptune</span>
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Suivez-nous</h3>
+      <div class="social-links">
+        <a href="https://www.facebook.com/share/1DHtrjbM6m/" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.1h2.72l.41-3.16h-3.13V7.7c0-.91.25-1.53 1.56-1.53h1.67V3.35C16.44 3.24 15.46 3.16 14.32 3.16c-2.38 0-4 1.45-4 4.11v2.63H7.59v3.16h2.73V21h3.18Z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@alexbraise1" target="_blank" rel="noopener" class="social-icon" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.9 3.9 4.4 4.1v2.9c-1.5.1-2.9-.4-4.1-1.2v6.6c0 3.3-2.7 6-6 6-1.4 0-2.7-.5-3.7-1.3-1.5-1.2-2.3-3.1-2.1-5.1.3-2.9 2.7-5.2 5.6-5.4.5 0 1 0 1.5.1v3c-.4-.1-.9-.2-1.4-.2-1.5.1-2.7 1.3-2.8 2.8-.1 1.4.8 2.7 2.1 3.1.4.1.8.2 1.2.1 1.5-.1 2.7-1.4 2.7-2.9V3h2.6Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Alex Braise. <span class="i18n-plain">Tous droits réservés.</span></p>
+  </div>
+</footer>
+
+<a href="https://wa.me/237682122185" id="whatsapp-float" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Commander sur WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 2.67C8.6 2.67 2.57 8.7 2.57 16.12c0 2.55.71 4.94 1.94 6.98L2 29.33l6.42-2.46a13.4 13.4 0 0 0 7.6 2.36h.01c7.42 0 13.45-6.03 13.45-13.45S23.44 2.67 16.02 2.67Zm0 24.4h-.01a11.13 11.13 0 0 1-5.68-1.56l-.41-.24-4.05 1.55 1.57-3.98-.27-.42a11.13 11.13 0 0 1-1.7-5.9c0-6.17 5.03-11.2 11.2-11.2 2.99 0 5.8 1.16 7.92 3.28a11.12 11.12 0 0 1 3.27 7.92c0 6.18-5.03 11.2-11.2 11.2Zm6.13-8.39c-.34-.17-1.99-.98-2.3-1.1-.31-.11-.53-.17-.76.17-.22.34-.87 1.1-1.07 1.32-.2.23-.39.26-.73.09-.34-.17-1.43-.53-2.72-1.68-1-.9-1.68-2-1.88-2.34-.2-.34-.02-.52.15-.69.15-.15.34-.4.51-.6.17-.2.22-.34.34-.57.11-.23.06-.43-.03-.6-.09-.17-.76-1.85-1.05-2.53-.27-.66-.55-.57-.76-.58l-.65-.01c-.23 0-.6.09-.91.43-.31.34-1.19 1.17-1.19 2.84 0 1.67 1.22 3.29 1.39 3.52.17.23 2.4 3.68 5.83 5.15.81.35 1.45.56 1.94.71.82.26 1.56.22 2.15.14.66-.1 1.99-.81 2.27-1.6.28-.79.28-1.46.2-1.6-.08-.14-.31-.23-.65-.4Z"/></svg>
+  <span>Commander</span>
+</a>
+
+<button type="button" class="cart-float" id="cart-float" aria-label="Voir le panier">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h-2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2h-11.58l1.1-2h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49a1 1 0 0 0-.88-1.48H8.53l-.95-2ZM9 20a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+  <span class="cart-badge" id="cart-badge" hidden>0</span>
+</button>
+
+<div class="cart-modal" id="cart-modal" aria-hidden="true">
+  <div class="cart-modal-backdrop" data-cart-close></div>
+  <div class="cart-dialog" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="cart-header">
+      <div class="cart-heading">
+        <h3 id="cart-title">Votre Panier</h3>
+        <p class="cart-context i18n-plain">Commande Espace VIP · Bonamoussadi</p>
+      </div>
+      <button type="button" class="cart-close" data-cart-close aria-label="Fermer">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+    <p class="cart-empty" id="cart-empty">Votre panier est vide.</p>
+
+    <div class="cart-footer">
+      <p class="cart-delivery-note">Livraison à partir de 1 000 FCFA selon votre localisation.</p>
+      <div class="cart-total-row">
+        <span class="i18n-plain">Total</span>
+        <span id="cart-total">0 FCFA</span>
+      </div>
+      <div class="cart-actions">
+        <button type="button" class="btn-cart-clear" id="cart-clear">Vider le panier</button>
+        <a href="#" target="_blank" rel="noopener" class="btn-cart-order is-disabled" id="cart-order">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 2.67C8.6 2.67 2.57 8.7 2.57 16.12c0 2.55.71 4.94 1.94 6.98L2 29.33l6.42-2.46a13.4 13.4 0 0 0 7.6 2.36h.01c7.42 0 13.45-6.03 13.45-13.45S23.44 2.67 16.02 2.67Zm0 24.4h-.01a11.13 11.13 0 0 1-5.68-1.56l-.41-.24-4.05 1.55 1.57-3.98-.27-.42a11.13 11.13 0 0 1-1.7-5.9c0-6.17 5.03-11.2 11.2-11.2 2.99 0 5.8 1.16 7.92 3.28a11.12 11.12 0 0 1 3.27 7.92c0 6.18-5.03 11.2-11.2 11.2Zm6.13-8.39c-.34-.17-1.99-.98-2.3-1.1-.31-.11-.53-.17-.76.17-.22.34-.87 1.1-1.07 1.32-.2.23-.39.26-.73.09-.34-.17-1.43-.53-2.72-1.68-1-.9-1.68-2-1.88-2.34-.2-.34-.02-.52.15-.69.15-.15.34-.4.51-.6.17-.2.22-.34.34-.57.11-.23.06-.43-.03-.6-.09-.17-.76-1.85-1.05-2.53-.27-.66-.55-.57-.76-.58l-.65-.01c-.23 0-.6.09-.91.43-.31.34-1.19 1.17-1.19 2.84 0 1.67 1.22 3.29 1.39 3.52.17.23 2.4 3.68 5.83 5.15.81.35 1.45.56 1.94.71.82.26 1.56.22 2.15.14.66-.1 1.99-.81 2.27-1.6.28-.79.28-1.46.2-1.6-.08-.14-.31-.23-.65-.4Z"/></svg>
+          <span class="i18n-plain">Commander Maintenant</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-modal" id="menu-modal" aria-hidden="true">
+  <div class="menu-modal-backdrop" data-modal-close></div>
+  <div class="menu-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="menu-modal-title">
+    <button type="button" class="menu-modal-close" data-modal-close aria-label="Fermer">&times;</button>
+    <div class="menu-modal-photo" id="menu-modal-photo"></div>
+    <div class="menu-modal-body">
+      <span class="menu-modal-tag" id="menu-modal-tag"></span>
+      <h3 id="menu-modal-title"></h3>
+      <p class="menu-modal-price" id="menu-modal-price"></p>
+      <p class="menu-modal-desc" id="menu-modal-desc"></p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

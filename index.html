@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -120,16 +119,30 @@
   <div class="location-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="location-modal-title">
     <button type="button" class="location-modal-close" data-location-close aria-label="Fermer">&times;</button>
     <img src="images/IMG-20260822-WA0043.jpg" alt="Alex Braise logo" class="location-modal-logo">
-    <h3 id="location-modal-title">Quel restaurant souhaitez-vous consulter ?</h3>
-    <p class="location-modal-sub">Le menu et les prix varient selon nos deux adresses.</p>
+    <h3 id="location-modal-title" class="i18n-plain">Quel restaurant souhaitez-vous consulter ?</h3>
+    <p class="location-modal-sub i18n-plain">Le menu et les prix varient selon l’adresse et l’espace choisis.</p>
     <div class="location-modal-options">
       <a href="Menu.html?loc=bonamoussadi" class="location-option">
         <span class="location-option-name">Bonamoussadi</span>
-        <span class="location-option-detail">Face Lion Gate</span>
+        <span class="location-option-detail i18n-plain">Face Lion Gate</span>
       </a>
       <a href="Menu.html?loc=logpom" class="location-option">
         <span class="location-option-name">Logpom Adem</span>
-        <span class="location-option-detail">Derrière la Station Neptune</span>
+        <span class="location-option-detail i18n-plain">Derrière la Station Neptune</span>
+      </a>
+
+      <!-- VIP hidden until it opens (planned 2026-12-12): remove the two style="display:none" below to show it again -->
+      <div class="location-modal-divider" aria-hidden="true" style="display:none"><span class="i18n-plain">Expérience Premium</span></div>
+
+      <a href="vip.html" class="location-option location-option-vip" style="display:none">
+        <span class="location-option-vip-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 7.5l4.6 3.7L12 4l4.4 7.2L21 7.5l-1.8 10.2H4.8L3 7.5Zm2 12.5h14v1.6H5V20Z"/></svg>
+        </span>
+        <span class="location-option-vip-text">
+          <span class="location-option-name i18n-plain">Espace VIP</span>
+          <span class="location-option-detail i18n-plain">Bonamoussadi · Carte et tarifs exclusifs</span>
+        </span>
+        <span class="location-option-vip-badge" aria-hidden="true">VIP</span>
       </a>
     </div>
   </div>
