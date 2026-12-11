@@ -204,6 +204,7 @@ const translations = {
   'Sprite canette': 'Sprite (can)',
   'Coca-Cola Bouteille': 'Coca-Cola (bottle)',
   'Bouteille': 'Bottle',
+  'Canette': 'Can',
   'Malta Guinness (bouteille)': 'Malta Guinness (bottle)',
   'Fanta Bouteille': 'Fanta (bottle)',
   'Sprite Bouteille': 'Sprite (bottle)',
