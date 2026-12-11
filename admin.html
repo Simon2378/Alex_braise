@@ -202,6 +202,14 @@
   .segmented { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
   .segmented button { border: none; background: none; color: var(--text-2); padding: 7px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
   .segmented button.active { background: var(--navy); color: #fff; }
+  /* Classic site / VIP carte switch above the statistics */
+  .venue-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 480px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 18px; box-shadow: var(--shadow); }
+  .venue-switch button { display: flex; align-items: center; justify-content: center; gap: 8px; border: none; background: none; color: var(--text-2); padding: 10px 12px; border-radius: 9px; font-size: 0.92rem; font-weight: 700; transition: background 0.15s, color 0.15s; }
+  .venue-switch button svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .venue-switch button:hover:not(.active) { background: var(--surface-2); color: var(--text); }
+  .venue-switch button.active { background: var(--navy); color: #fff; }
+  .venue-switch button.active[data-venue="vip"] { color: var(--gold); box-shadow: inset 0 0 0 1px rgba(242, 167, 59, 0.55); }
+  .venue-badge { display: inline-block; vertical-align: 0.2em; margin-left: 8px; padding: 3px 10px; border-radius: 999px; background: var(--navy); color: var(--gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; }
   .stepper { display: inline-flex; align-items: center; gap: 6px; }
   .stepper .arrow {
     width: 34px; height: 34px; display: grid; place-items: center; padding: 0;
@@ -397,6 +405,7 @@
     .kpi .value { font-size: 1.5rem; }
     .segmented { width: 100%; }
     .segmented button { flex: 1; padding: 7px 4px; font-size: 0.8rem; }
+    .venue-switch { max-width: none; }
     .stepper { width: 100%; justify-content: space-between; }
     .stepper .period-label { min-width: 0; flex: 1; font-size: 0.92rem; }
     .chart { height: 220px; grid-template-columns: 32px 1fr; }
@@ -468,7 +477,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v7H3V3h7"/></svg>
           <span data-i18n="viewWebsite"></span>
         </a>
-        <a href="/vip" target="_blank" rel="noopener">
+        <a href="/vip?src=admin" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z"/><path d="M5 21h14"/></svg>
           <span data-i18n="viewVip"></span>
         </a>
@@ -509,6 +518,17 @@
 
       <!-- ===== Analytics view ===== -->
       <div id="view-analytics">
+        <div class="venue-switch" id="venues" role="group">
+          <button type="button" data-venue="classic" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+            <span data-i18n="venueClassic"></span>
+          </button>
+          <button type="button" data-venue="vip" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z"/><path d="M5 21h14"/></svg>
+            <span data-i18n="venueVip"></span>
+          </button>
+        </div>
+
         <div class="controls">
           <div class="segmented" id="modes">
             <button type="button" data-mode="week" data-i18n="modeWeek"></button>
@@ -529,7 +549,7 @@
           <div class="report-text">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
             <div>
-              <strong data-i18n="reportTitle"></strong>
+              <strong id="report-title"></strong>
               <span data-i18n="reportHint"></span>
             </div>
           </div>
@@ -660,7 +680,7 @@
 <script>
   const DAY = 86400000;
   const PAGE_KEYS = ['home', 'menu'];
-  const SOURCE_KEYS = ['google', 'search', 'facebook', 'instagram', 'tiktok', 'whatsapp', 'social', 'website', 'direct'];
+  const SOURCE_KEYS = ['google', 'search', 'facebook', 'instagram', 'tiktok', 'whatsapp', 'social', 'site', 'website', 'direct'];
 
   // ---------- Translations ----------
   const I18N = {
@@ -694,6 +714,13 @@
       footAll: 'Chaque visiteur est compté une fois par session de navigation, sur la première page ouverte. Les robots sont ignorés.',
       footQr: 'Les scans sont reconnus grâce à l’adresse contenue dans le code QR. Les visites de la page d’accueil sans provenance connue sont aussi comptées ici (code QR ou adresse tapée directement). Chaque visiteur est compté une fois par session de navigation.',
       footLinks: 'La source est le site d’où vient le visiteur. Les liens ouverts dans certaines applications (comme WhatsApp) n’indiquent pas toujours leur provenance : s’ils ouvrent une autre page que l’accueil, ils apparaissent dans « Liens partagés & favoris ». Chaque visiteur est compté une fois par session de navigation.',
+      venueAria: 'Statistiques à afficher', venueClassic: 'Site classique', venueVip: 'Espace VIP',
+      subAllVip: 'Tous les visiteurs de la carte VIP, quelle que soit leur provenance',
+      subQrVip: 'Personnes ayant ouvert la carte VIP en scannant le code QR VIP',
+      subLinksVip: 'Personnes venues sur la carte VIP depuis Google, les réseaux sociaux, un lien partagé ou la page d’accueil du site',
+      footAllVip: 'La carte VIP est comptée à part du site classique. Chaque visiteur est compté une fois par session de navigation. Les robots et les ouvertures depuis le bouton « Carte VIP » de cet espace admin sont ignorés.',
+      footQrVip: 'Les scans sont reconnus grâce à l’adresse contenue dans le code QR VIP (alexbraise.com/vip?src=qr). Chaque visiteur est compté une fois par session de navigation.',
+      footLinksVip: 'La source est l’endroit d’où vient le visiteur : Google, un réseau social, la page d’accueil du site (bouton VIP) ou un lien partagé. Chaque visiteur est compté une fois par session de navigation.',
       periodMeta: '{period}', shareOfAll: '{pct} de tous les visiteurs',
       kpiTotalVisits: 'Total des visites', kpiTotalScans: 'Total des scans',
       kpiAvg: 'Moyenne par jour', kpiBest: 'Meilleur jour', kpiToday: 'Aujourd’hui',
@@ -716,6 +743,8 @@
       howCountedTitle: 'Comment les scans sont comptés',
       howCounted1: 'Le code QR imprimé ouvre le site avec une étiquette cachée (<code>?src=qr</code>) : chaque scan est ainsi reconnu, puis l’étiquette disparaît de l’adresse.',
       howCounted2: 'Les visites de la page d’accueil sans provenance connue (code QR ou adresse tapée directement) sont aussi comptées comme des scans, faute de pouvoir les distinguer.',
+      howCounted1Vip: 'Le code QR VIP ouvre la carte VIP avec une étiquette cachée (<code>?src=qr</code>) : chaque scan est ainsi reconnu, puis l’étiquette disparaît de l’adresse.',
+      howCounted2Vip: 'Les visites de la carte VIP sans cette étiquette (adresse tapée, lien partagé) ne sont pas comptées comme des scans : elles apparaissent dans « Recherche & liens ».',
       rolling: 'Totaux récents',
       rollingItems: ['7 derniers jours', '30 derniers jours', '3 derniers mois', '6 derniers mois', '12 derniers mois'],
       breakdown: 'Détail',
@@ -725,7 +754,7 @@
       monthsShort: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
       weekdays: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
       weekdaysShort: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
-      sources: { google: 'Google', search: 'Autres moteurs de recherche', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', whatsapp: 'WhatsApp', social: 'Autres réseaux sociaux', website: 'Autres sites web', direct: 'Liens partagés & favoris' },
+      sources: { google: 'Google', search: 'Autres moteurs de recherche', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', whatsapp: 'WhatsApp', social: 'Autres réseaux sociaux', site: 'Depuis notre site', website: 'Autres sites web', direct: 'Liens partagés & favoris' },
       pages: { home: 'Accueil', menu: 'Menu' },
       bannerSub: 'S’affiche en bas de la page d’accueil. Laissez les deux champs vides pour qu’aucune bannière ne s’affiche.',
       bannerFr: 'Message en Français', bannerEn: 'Message en Anglais', bannerSave: 'Enregistrer',
@@ -735,10 +764,12 @@
       bannerLoadError: 'Impossible de charger l’annonce actuelle.',
       storageWarning: 'Stockage non configuré côté serveur.',
       reportTitle: 'Rapport mensuel (PDF)',
+      reportTitleVip: 'Rapport mensuel VIP (PDF)',
       reportHint: 'Scans QR et visites par liens d’un mois, prêts à imprimer ou à partager.',
       reportBtn: 'Télécharger le PDF',
       reportAsk: 'Quel mois souhaitez-vous télécharger ?',
       reportAskSub: 'Choisissez un mois : le rapport PDF sera créé et téléchargé aussitôt.',
+      reportAskVip: 'Rapport VIP : quel mois souhaitez-vous télécharger ?',
       reportCancel: 'Annuler',
       reportMonthCurrent: 'Mois en cours',
       reportMonthVisitors: '{n} visiteurs',
@@ -746,6 +777,7 @@
       reportGenerating: 'Création du PDF…',
       reportError: 'Impossible de créer le PDF. Vérifiez votre connexion internet et réessayez.',
       reportDocTitle: 'Rapport mensuel des visites',
+      reportDocTitleVip: 'Rapport mensuel · Espace VIP',
       reportGenerated: 'Généré le {date}',
       reportInProgress: 'Mois en cours · données jusqu’au {date}',
       reportOfTotal: 'du total',
@@ -795,6 +827,13 @@
       footAll: 'Each visitor is counted once per browser session, on the first page they open. Search-engine robots are ignored.',
       footQr: 'Scans are recognised by the address inside the QR code. Homepage visits with no known source are also counted here (QR code or a typed address). Each visitor is counted once per browser session.',
       footLinks: 'The source is the website the visitor came from. Links opened inside some apps (such as WhatsApp) do not always say where they came from: if they open a page other than the homepage they appear as "Shared links & bookmarks". Each visitor is counted once per browser session.',
+      venueAria: 'Statistics to show', venueClassic: 'Classic site', venueVip: 'VIP Lounge',
+      subAllVip: 'Everyone who opened the VIP menu, from every source',
+      subQrVip: 'People who opened the VIP menu by scanning the VIP QR code',
+      subLinksVip: 'People who reached the VIP menu from Google, social media, a shared link or the website’s home page',
+      footAllVip: 'The VIP menu is counted separately from the classic site. Each visitor is counted once per browser session. Robots and visits opened from this admin’s "VIP menu" button are ignored.',
+      footQrVip: 'Scans are recognised by the address inside the VIP QR code (alexbraise.com/vip?src=qr). Each visitor is counted once per browser session.',
+      footLinksVip: 'The source is where the visitor came from: Google, a social network, the website’s home page (VIP button) or a shared link. Each visitor is counted once per browser session.',
       periodMeta: 'in {period}', shareOfAll: '{pct} of all visitors',
       kpiTotalVisits: 'Total visits', kpiTotalScans: 'Total scans',
       kpiAvg: 'Daily average', kpiBest: 'Busiest day', kpiToday: 'Today',
@@ -817,6 +856,8 @@
       howCountedTitle: 'How scans are counted',
       howCounted1: 'The printed QR code opens the site with a hidden tag (<code>?src=qr</code>), so every scan is recognised, then the tag disappears from the address bar.',
       howCounted2: 'Homepage visits with no known source (QR code or a typed address) are also counted as scans, since there is no way to tell them apart.',
+      howCounted1Vip: 'The VIP QR code opens the VIP menu with a hidden tag (<code>?src=qr</code>), so every scan is recognised, then the tag disappears from the address bar.',
+      howCounted2Vip: 'VIP menu visits without this tag (typed address, shared link) are not counted as scans: they appear under "Search & links".',
       rolling: 'Rolling totals',
       rollingItems: ['Last 7 days', 'Last 30 days', 'Last 3 months', 'Last 6 months', 'Last 12 months'],
       breakdown: 'Breakdown',
@@ -826,7 +867,7 @@
       monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       weekdaysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-      sources: { google: 'Google', search: 'Other search engines', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', whatsapp: 'WhatsApp', social: 'Other social media', website: 'Other websites', direct: 'Shared links & bookmarks' },
+      sources: { google: 'Google', search: 'Other search engines', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', whatsapp: 'WhatsApp', social: 'Other social media', site: 'From our website', website: 'Other websites', direct: 'Shared links & bookmarks' },
       pages: { home: 'Home', menu: 'Menu' },
       bannerSub: 'Shows at the bottom of the homepage. Leave both fields empty so no banner is shown.',
       bannerFr: 'Message in French', bannerEn: 'Message in English', bannerSave: 'Save',
@@ -836,10 +877,12 @@
       bannerLoadError: 'Could not load the current announcement.',
       storageWarning: 'Storage is not configured on the server.',
       reportTitle: 'Monthly report (PDF)',
+      reportTitleVip: 'Monthly VIP report (PDF)',
       reportHint: 'QR scans and link visits for one month, ready to print or share.',
       reportBtn: 'Download PDF',
       reportAsk: 'Which month would you like to download?',
       reportAskSub: 'Pick a month: the PDF report will be created and downloaded straight away.',
+      reportAskVip: 'VIP report: which month would you like to download?',
       reportCancel: 'Cancel',
       reportMonthCurrent: 'Month in progress',
       reportMonthVisitors: '{n} visitors',
@@ -847,6 +890,7 @@
       reportGenerating: 'Creating the PDF…',
       reportError: 'Could not create the PDF. Check your internet connection and try again.',
       reportDocTitle: 'Monthly visitor report',
+      reportDocTitleVip: 'Monthly report · VIP Lounge',
       reportGenerated: 'Generated on {date}',
       reportInProgress: 'Month in progress · data up to {date}',
       reportOfTotal: 'of total',
@@ -875,9 +919,19 @@
     if (vars) for (const k in vars) text = text.replace('{' + k + '}', vars[k]);
     return text;
   }
+  // Wording that differs on the VIP statistics: uses key + 'Vip' when it exists
+  function vt(key, vars) { return t(state.venue === 'vip' && L()[key + 'Vip'] ? key + 'Vip' : key, vars); }
   const capitalize = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-  const state = { days: {}, today: 0, earliest: 0, mode: 'month', anchor: 0, channel: 'all', view: 'analytics' };
+  const state = { days: {}, today: 0, earliest: 0, mode: 'month', anchor: 0, channel: 'all', view: 'analytics', venue: 'classic' };
+  // Visits of the classic site and of the VIP carte are kept apart;
+  // state.days / state.earliest always point at the one being shown.
+  const venues = { classic: { days: {}, earliest: 0 }, vip: { days: {}, earliest: 0 } };
+  function useVenue() {
+    state.days = venues[state.venue].days;
+    state.earliest = venues[state.venue].earliest;
+  }
+  const isVip = () => state.venue === 'vip';
   let password = '';
 
   const $ = id => document.getElementById(id);
@@ -1001,6 +1055,7 @@
     document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     $('prev').setAttribute('aria-label', t('prevPeriod'));
     $('next').setAttribute('aria-label', t('nextPeriod'));
+    $('venues').setAttribute('aria-label', t('venueAria'));
   }
 
   function changeBadge(current, previous) {
@@ -1023,6 +1078,11 @@
   }
 
   function renderSectionChrome() {
+    $('report-title').textContent = vt('reportTitle');
+    document.querySelectorAll('[data-venue]').forEach(b => {
+      b.classList.toggle('active', b.dataset.venue === state.venue);
+      b.setAttribute('aria-pressed', String(b.dataset.venue === state.venue));
+    });
     document.querySelectorAll('[data-view]').forEach(el => el.classList.toggle('active', state.view === 'banner' && el.dataset.view === 'banner'));
     if (state.view === 'banner') {
       document.querySelectorAll('[data-channel]').forEach(el => el.classList.remove('active'));
@@ -1035,9 +1095,9 @@
     $('view-analytics').hidden = false;
     $('view-banner').hidden = true;
     const key = { all: 'All', qr: 'Qr', links: 'Links' }[state.channel];
-    $('page-title').textContent = t('ch' + key);
-    $('page-subtitle').textContent = t('sub' + key);
-    $('footnote').textContent = t('foot' + key);
+    $('page-title').innerHTML = escapeHtml(t('ch' + key)) + (isVip() ? ' <span class="venue-badge">VIP</span>' : '');
+    $('page-subtitle').textContent = vt('sub' + key);
+    $('footnote').textContent = vt('foot' + key);
     $('kpi-total-label').textContent = t(state.channel === 'qr' ? 'kpiTotalScans' : 'kpiTotalVisits');
     document.querySelectorAll('[data-channel]').forEach(el => el.classList.toggle('active', el.dataset.channel === state.channel));
   }
@@ -1163,6 +1223,15 @@
       return [1, 2, 3, 4, 5, 6, 0].map(wd => ({ label: capitalize(L().weekdays[wd]), value: counts[wd] }));
     };
 
+    const sourcesPanel = title => {
+      const sources = range ? tally(range[0], range[1], 'sources') : {};
+      const rows = SOURCE_KEYS.map(k => ({ label: L().sources[k], value: sources[k] || 0, color: 'var(--links)' }))
+        .filter(r => r.value > 0).sort((a, b) => b.value - a.value);
+      return listPanel(title, label, rows.length ? rows : [{ label: 'Google', value: 0 }], { highlightTop: true });
+    };
+    // The VIP carte is a single page: show where its visitors come from instead of landing pages
+    const vip = isVip();
+
     if (state.channel === 'all') {
       const qr = range ? sumRange(range[0], range[1], 'qr') : 0;
       const links = range ? sumRange(range[0], range[1], 'links') : 0;
@@ -1170,21 +1239,18 @@
         { label: t('chQr'), value: qr, swatch: 'qr', color: 'var(--qr)' },
         { label: t('chLinks'), value: links, swatch: 'links', color: 'var(--links)' }
       ]));
-      panels.push(listPanel(t('pagesFirst'), label, pageRows(), { highlightTop: true }));
+      panels.push(vip ? sourcesPanel(t('reportSources')) : listPanel(t('pagesFirst'), label, pageRows(), { highlightTop: true }));
       panels.push(listPanel(t('busiestDays'), label, weekdayRows(), { wide: true, highlightTop: true }));
     } else if (state.channel === 'links') {
-      const sources = range ? tally(range[0], range[1], 'sources') : {};
-      const rows = SOURCE_KEYS.map(k => ({ label: L().sources[k], value: sources[k] || 0 }))
-        .filter(r => r.value > 0).sort((a, b) => b.value - a.value);
-      panels.push(listPanel(t('topSources'), label, rows.length ? rows : [{ label: 'Google', value: 0 }], { highlightTop: true }));
-      panels.push(listPanel(t('pagesFirst'), label, pageRows(), { highlightTop: true }));
-      panels.push(listPanel(t('busiestDays'), label, weekdayRows(), { wide: true, highlightTop: true }));
+      panels.push(sourcesPanel(t('topSources')));
+      if (!vip) panels.push(listPanel(t('pagesFirst'), label, pageRows(), { highlightTop: true }));
+      panels.push(listPanel(t('busiestDays'), label, weekdayRows(), { wide: !vip, highlightTop: true }));
     } else {
       panels.push(listPanel(t('busiestDays'), label, weekdayRows(), { highlightTop: true }));
       panels.push(`<div class="panel info-panel">
         <h3>${t('howCountedTitle')}</h3>
-        <p>${t('howCounted1')}</p>
-        <p>${t('howCounted2')}</p>
+        <p>${vt('howCounted1')}</p>
+        <p>${vt('howCounted2')}</p>
       </div>`);
     }
     $('insights').innerHTML = panels.join('');
@@ -1289,9 +1355,10 @@
       err.status = response.status;
       throw err;
     }
-    state.days = data.days || {};
-    state.earliest = parseISO(data.start);
     const today = parseISO(data.today);
+    venues.classic = { days: data.days || {}, earliest: parseISO(data.start) };
+    venues.vip = { days: data.vipDays || {}, earliest: data.vipStart ? parseISO(data.vipStart) : today };
+    useVenue();
     if (!state.today) state.anchor = today;
     state.today = today;
     lastUpdated = new Date();
@@ -1359,6 +1426,13 @@
     render();
   }
 
+  function setVenue(venue) {
+    state.venue = venue === 'vip' ? 'vip' : 'classic';
+    try { localStorage.setItem('adminVenue', state.venue); } catch (err) {}
+    useVenue();
+    render();
+  }
+
   // ---------- Monthly PDF report ----------
   // jsPDF is served from this site (vendor/), with public CDNs as backup.
   // It is preloaded right after sign-in so a click can build the PDF
@@ -1394,6 +1468,7 @@
 
   // "Which month?" dialog: one button per month since tracking started
   function openReportDialog() {
+    $('report-modal-title').textContent = vt('reportAsk');
     const first = parts(state.earliest), last = parts(state.today);
     const firstStart = monthStart(first.y, first.m);
     let html = '';
@@ -1424,6 +1499,7 @@
     const clean = s => String(s)
       .replace(/[  ]/g, ' ').replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/…/g, '...');
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const vip = isVip();
     const W = 210, H = 297, M = 16, CW = W - 2 * M;
     const C = {
       navy: [28, 20, 16], navy2: [42, 31, 24], gold: [242, 167, 59], goldSoft: [253, 242, 222],
@@ -1477,14 +1553,14 @@
     // Header band
     fill(C.navy); doc.rect(0, 0, W, 40, 'F');
     fill(C.gold); doc.rect(0, 40, W, 1.2, 'F');
-    font(9, 'bold'); color(C.gold); text('ALEX BRAISE', M, 13);
-    font(19, 'bold'); color(C.white); text(t('reportDocTitle'), M, 24);
+    font(9, 'bold'); color(C.gold); text(vip ? `ALEX BRAISE · ${t('venueVip').toUpperCase()}` : 'ALEX BRAISE', M, 13);
+    font(19, 'bold'); color(C.white); text(vt('reportDocTitle'), M, 24);
     font(12, 'normal'); color(C.gold); text(monthName, M, 32.5);
     const nowTs = new Date();
     font(8, 'normal'); color([201, 190, 178]);
     text(t('reportGenerated', { date: nowTs.toLocaleDateString(L().locale, { day: 'numeric', month: 'long', year: 'numeric' }) }), W - M, 13, { align: 'right' });
     if (isCurrent) text(t('reportInProgress', { date: fmtDay(state.today, true) }), W - M, 18.5, { align: 'right' });
-    text('Bonamoussadi · Logpom Adem', W - M, 32.5, { align: 'right' });
+    text(vip ? `${t('venueVip')} · Bonamoussadi` : 'Bonamoussadi · Logpom Adem', W - M, 32.5, { align: 'right' });
     y = 50;
 
     // KPI cards
@@ -1605,18 +1681,21 @@
       { title: t('colShare'), w: 0.2, align: 'right' }
     ], sourceRows, sourceRows.length ? { total: [t('colTotal'), fmtNum(links), fmtPct(100)] } : {});
 
-    const pages = {};
-    for (let d = start; d <= lastDay && elapsed; d += DAY) {
-      const day = state.days[toISO(d)];
-      if (day) for (const k in day.p) pages[k] = (pages[k] || 0) + day.p[k];
+    // The VIP carte is a single page, so its report has no landing-page table
+    if (!vip) {
+      const pages = {};
+      for (let d = start; d <= lastDay && elapsed; d += DAY) {
+        const day = state.days[toISO(d)];
+        if (day) for (const k in day.p) pages[k] = (pages[k] || 0) + day.p[k];
+      }
+      const pageTotal = sumValues(pages);
+      sectionTitle(t('reportPages'), 8 + 6.8 * 2);
+      table([
+        { title: t('colPage'), w: 0.6 },
+        { title: t('colVisits'), w: 0.2, align: 'right' },
+        { title: t('colShare'), w: 0.2, align: 'right' }
+      ], pageTotal ? PAGE_KEYS.map(k => [L().pages[k], fmtNum(pages[k] || 0), fmtPct(pct(pages[k] || 0, pageTotal))]) : []);
     }
-    const pageTotal = sumValues(pages);
-    sectionTitle(t('reportPages'), 8 + 6.8 * 2);
-    table([
-      { title: t('colPage'), w: 0.6 },
-      { title: t('colVisits'), w: 0.2, align: 'right' },
-      { title: t('colShare'), w: 0.2, align: 'right' }
-    ], pageTotal ? PAGE_KEYS.map(k => [L().pages[k], fmtNum(pages[k] || 0), fmtPct(pct(pages[k] || 0, pageTotal))]) : []);
 
     // Day by day
     newPage();
@@ -1654,7 +1733,7 @@
     ], summaryRows, { highlight, total: [t('colTotal'), fmtNum(sQr), fmtNum(sLinks), fmtNum(sQr + sLinks)] });
 
     // Notes on how things are counted
-    const notes = [t('footAll'), t('howCounted2')].map(clean);
+    const notes = [vt('footAll'), vt('howCounted2')].map(clean);
     font(7.8, 'normal');
     const lines = notes.flatMap(n => doc.splitTextToSize(n, CW));
     ensure(10 + lines.length * 3.6);
@@ -1668,10 +1747,10 @@
       doc.setPage(i);
       stroke(C.border); doc.setLineWidth(0.25); doc.line(M, H - 13, W - M, H - 13);
       font(7.5, 'normal'); color(C.muted);
-      text(`Alex Braise · alexbraise.com · ${t('reportDocTitle')} · ${monthName}`, M, H - 8.5);
+      text(`Alex Braise · alexbraise.com · ${vt('reportDocTitle')} · ${monthName}`, M, H - 8.5);
       text(t('reportPage', { n: i, total: count }), W - M, H - 8.5, { align: 'right' });
     }
-    doc.setProperties({ title: clean(`Alex Braise - ${t('reportDocTitle')} - ${monthName}`), author: 'Alex Braise' });
+    doc.setProperties({ title: clean(`Alex Braise - ${vt('reportDocTitle')} - ${monthName}`), author: 'Alex Braise' });
     return doc;
   }
 
@@ -1719,7 +1798,7 @@
       const doc = buildReport(jsPDF, start);
       const p = parts(start);
       step = 'save';
-      await deliverPdf(doc, `alex-braise-${lang === 'fr' ? 'rapport' : 'report'}-${p.y}-${String(p.m + 1).padStart(2, '0')}.pdf`);
+      await deliverPdf(doc, `alex-braise-${isVip() ? 'vip-' : ''}${lang === 'fr' ? 'rapport' : 'report'}-${p.y}-${String(p.m + 1).padStart(2, '0')}.pdf`);
       status.textContent = t('reportDone');
       setTimeout(() => { if (!$('report-modal').hidden) closeReportDialog(); }, 900);
     } catch (err) {
@@ -1822,6 +1901,7 @@
     if (state.view === 'banner') loadBanner();
     closeMobileNav();
   }));
+  document.querySelectorAll('[data-venue]').forEach(b => b.addEventListener('click', () => setVenue(b.dataset.venue)));
   $('modes').addEventListener('click', e => {
     const btn = e.target.closest('button[data-mode]');
     if (!btn) return;
@@ -1855,6 +1935,9 @@
   try {
     const saved = localStorage.getItem('adminChannel');
     if (['all', 'qr', 'links'].includes(saved)) state.channel = saved;
+  } catch (err) {}
+  try {
+    if (localStorage.getItem('adminVenue') === 'vip') state.venue = 'vip';
   } catch (err) {}
   try { password = sessionStorage.getItem('adminPassword') || ''; } catch (err) {}
   if (password) {

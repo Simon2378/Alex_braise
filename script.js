@@ -2,24 +2,28 @@
 // direct / ...), classified server-side from the landing page + referrer.
 (function trackVisit() {
   const params = new URLSearchParams(location.search);
-  const qr = params.get('src') === 'qr';
-  // Strip ?src=qr from the address bar so a shared/bookmarked link doesn't
-  // keep counting as a fresh scan every time it's reopened.
-  if (qr) {
+  const src = params.get('src');
+  const qr = src === 'qr';
+  // Strip ?src=qr (or ?src=admin) from the address bar so a shared/bookmarked
+  // link doesn't keep counting as a fresh scan every time it's reopened.
+  if (qr || src === 'admin') {
     params.delete('src');
     const query = params.toString();
     try { history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash); } catch (err) {}
   }
 
-  try {
-    if (sessionStorage.getItem('visitCounted')) return;
-    sessionStorage.setItem('visitCounted', '1');
-  } catch (err) {}
-  if (navigator.webdriver) return;
-
   const file = location.pathname.split('/').pop().toLowerCase().replace('.html', '');
-  // The VIP carte is a menu page too: count it with the menu, not the homepage
-  const page = file === 'menu' || file === 'vip' ? 'menu' : 'home';
+  // The VIP carte has its own statistics in the admin, apart from the classic site
+  const page = file === 'vip' ? 'vip' : file === 'menu' ? 'menu' : 'home';
+
+  // One visit per browser session for the classic site, and one for the VIP carte
+  const sessionKey = page === 'vip' ? 'vipVisitCounted' : 'visitCounted';
+  try {
+    if (sessionStorage.getItem(sessionKey)) return;
+    sessionStorage.setItem(sessionKey, '1');
+  } catch (err) {}
+  // Opened from the admin's "Carte VIP" button: that's the staff, not a visitor
+  if (src === 'admin' || navigator.webdriver) return;
   let ref = '';
   try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (err) {}
 
