@@ -286,6 +286,8 @@ const translations = {
   'Selon la saison': 'Depending on the season',
   'Ananas': 'Pineapple',
   'Chaque accompagnement est proposé à 1 500 FCFA la portion.': 'Each side is 1 500 FCFA per portion.',
+  'Servi avec un complément au choix : pommes frites, plantain ou miondo.':
+    'Served with a side of your choice: fries, plantain or miondo.',
   'Un assortiment gourmand de gambas, saucisses grillées, poulet braisé et accompagnements au choix.':
     'A generous assortment of king prawns, grilled sausages, grilled chicken and sides of your choice.',
   '4 pièces': '4 pieces',
